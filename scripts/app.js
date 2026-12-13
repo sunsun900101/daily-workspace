@@ -122,7 +122,7 @@ function todayView() {
   </section><section class="bonus" aria-labelledby="bonus-label">
     <h2 class="section-caption" id="bonus-label">— Bonus.</h2>
     <ol class="task-list task-list--bonus" start="4" ${record.bonus.length ? '' : 'hidden'}>${record.bonus.map((task, i) => taskRow(task, i, 'bonus')).join('')}</ol>
-    <button class="text-button bonus__add" type="button" data-action="add-bonus" ${record.bonus.length >= 50 ? 'disabled' : ''}>${icon('plus')}Add something else</button>
+    <div class="bonus__actions"><button class="text-button bonus__add" type="button" data-action="add-bonus" ${record.bonus.length >= 50 ? 'disabled' : ''}>${icon('plus')}Add something else</button></div>
   </section>`);
 }
 

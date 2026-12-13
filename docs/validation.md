@@ -116,3 +116,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Removed the planned-date dots and the top rule above the month header at all viewport sizes. Retained the translucent olive selection, today's square marker and the calendar's horizontal separators.
 - Removed the unused planned-date modifier. Accessible date labels continue to identify dates with plans and now update when plans are added, removed or restored.
 - Application syntax and diff whitespace checks passed. This small refinement was not visually rechecked in a browser.
+
+## Today task hierarchy — 2026-12-13
+
+- Increased priority numbers to 20 px, weight 600 and ink color; mobile uses 18 px. Priority rows have consistent 76 px spacing on desktop and 72 px on mobile. Bonus numbers remain 12 px with smaller text, lighter writing lines and 60 px rows.
+- Today uses a shared four-column grid for the checkbox, number, writing field and optional removal control. Priority and bonus input lines share their starting point and width, with a 520 px maximum list width. The Add action and priority save feedback align with the writing line's right edge.
+- Added a BEM `bonus__actions` wrapper and changed the desktop section divider to a fine solid rule. The readonly Review task list retains its existing layout; task storage and completion behavior are unchanged.
+- Inspected the complete desktop layout at a 1440 × 1024 iframe viewport in Chrome, with the 402 px mobile preview partially visible beside it. The tool returned to the original browser tab during the attempted Bonus interaction check; complete mobile and Bonus interaction verification remain pending.
+- Application syntax, all eight existing data/date tests and diff whitespace checks passed. Input focus effects, strikethroughs and Bonus save messages remain absent.

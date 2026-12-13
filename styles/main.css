@@ -148,9 +148,10 @@ h1:focus, main:focus { outline: none; }
 .home-menu--leaving .home-menu__item:not(.home-menu__item--chosen) { opacity: 0; }
 
 /* Today: three permanent positions. Bonus lines never move into this group. */
+.page--today { --task-width: 520px; --task-check-width: 28px; --task-number-width: 40px; --task-action-width: 32px; --task-gap: 12px; }
 .focus { min-height: 348px; padding: 60px 64px 48px; }
 .task-list { max-width: 410px; }
-.task-list--focus { margin-top: 22px; }
+.task-list--focus { margin-top: 28px; }
 .task-row { display: flex; align-items: center; gap: 10px; min-height: 64px; }
 .task-row__check { position: relative; display: grid; place-items: center; width: 28px; min-height: 44px; flex-shrink: 0; cursor: pointer; }
 .task-row__checkbox { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -169,15 +170,27 @@ h1:focus, main:focus { outline: none; }
 .task-row__remove:hover { color: var(--color-ink); }
 .task-row__remove:disabled { visibility: hidden; }
 .task-row--removing { pointer-events: none; }
-.focus__saved { max-width: 410px; }
-.bonus { padding: 32px 32px 64px; border-top: 1px dashed var(--color-line); margin: 0 32px; }
+.focus__saved { max-width: var(--task-width); padding-right: calc(var(--task-action-width) + var(--task-gap)); }
+.bonus { padding: 32px 32px 64px; border-top: 1px solid var(--color-fine-line); margin: 0 32px; }
 .bonus .section-caption { color: var(--color-muted); }
 .task-list--bonus { margin-top: 20px; }
 .task-row--bonus { min-height: 60px; }
 .task-row--bonus .task-row__number { font-size: 10px; color: var(--color-muted); }
 .task-row--bonus .task-row__checkmark { border-color: var(--color-muted); width: 11px; height: 11px; }
 .task-row--bonus .task-row__input { font-size: 17px; color: var(--color-secondary); }
-.bonus__add { display: flex; max-width: 410px; margin-top: 16px; margin-left: auto; width: max-content; color: var(--color-secondary); }
+.bonus__actions { display: flex; justify-content: flex-end; max-width: var(--task-width); padding-right: calc(var(--task-action-width) + var(--task-gap)); }
+.bonus__add { display: flex; margin-top: 16px; width: max-content; color: var(--color-secondary); }
+.page--today .task-list { width: 100%; max-width: var(--task-width); }
+.page--today .task-row { display: grid; grid-template-columns: var(--task-check-width) var(--task-number-width) minmax(0, 1fr) var(--task-action-width); column-gap: var(--task-gap); }
+.page--today .task-row__check, .page--today .task-row__remove { width: 100%; }
+.page--today .task-row__number { font-variant-numeric: tabular-nums; }
+.page--today .task-row__input { height: 48px; padding: 8px 4px; }
+.task-list--focus .task-row { min-height: 76px; }
+.task-list--focus .task-row__number { color: var(--color-ink); font-size: 20px; font-weight: 600; }
+.task-list--focus .task-row__number span { font-size: 12px; font-weight: 400; }
+.page--today .task-row--bonus { min-height: 60px; }
+.page--today .task-row--bonus .task-row__number { font-size: 12px; }
+.page--today .task-row--bonus .task-row__input { border-bottom-color: var(--color-fine-line); }
 
 /* Calendar: an open paper layout with ruled weeks and quiet date markers. */
 .page--calendar .page__content { background: transparent; }
@@ -342,9 +355,12 @@ h1:focus, main:focus { outline: none; }
   .date-stamp { position: absolute; top: 123px; left: 24px; right: 24px; font-size: 11px; }
   .page__quiet-note { display: none; }
   .page__footer { padding-top: 48px; font-size: 8px; }
+  .page--today { --task-check-width: 24px; --task-number-width: 36px; --task-action-width: 28px; --task-gap: 8px; }
   .focus { min-height: 0; padding: 0 8px 0; }
   .task-list { max-width: none; }
-  .task-list--focus { margin-top: 20px; }
+  .task-list--focus { margin-top: 24px; }
+  .task-list--focus .task-row { min-height: 72px; }
+  .task-list--focus .task-row__number { font-size: 18px; }
   .task-row { gap: 8px; min-height: 64px; }
   .task-row__input { font-size: 20px; }
   .task-row__check { width: 18px; }

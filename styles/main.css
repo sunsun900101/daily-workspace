@@ -143,7 +143,7 @@ h1:focus, main:focus { outline: none; }
 .home-menu__number { color: var(--color-muted); align-self: flex-start; margin-top: 10px; }
 .home-menu__content { display: flex; flex-direction: column; gap: 12px; }
 .home-menu__title { font-weight: 500; }
-.home-menu__description { color: var(--color-secondary); }
+.home-menu__description { color: var(--color-secondary); font-size: 12px; }
 .home-menu__item:hover { padding-left: 16px; }
 .home-menu--leaving .home-menu__item:not(.home-menu__item--chosen) { opacity: 0; }
 

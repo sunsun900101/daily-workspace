@@ -128,7 +128,10 @@ function todayView() {
 
 function calendarMarkup() {
   return `<section class="calendar" aria-label="Choose a date">
-    <header class="calendar__header"><button class="icon-button" type="button" data-action="previous-month" aria-label="Previous month">${icon('back')}</button><h2 class="calendar__title" aria-live="polite">${formatDay(state.calendarMonth, { month: 'long' })}<span>${formatDay(state.calendarMonth, { year: 'numeric' })}</span></h2><button class="icon-button" type="button" data-action="next-month" aria-label="Next month">${icon('next')}</button></header>
+    <header class="calendar__header">
+      <h2 class="calendar__title" aria-live="polite">${formatDay(state.calendarMonth, { month: 'long' })}<span class="calendar__year">${formatDay(state.calendarMonth, { year: 'numeric' })}</span></h2>
+      <div class="calendar__navigation" role="group" aria-label="Change month"><button class="icon-button" type="button" data-action="previous-month" aria-label="Previous month">${icon('back')}</button><button class="icon-button" type="button" data-action="next-month" aria-label="Next month">${icon('next')}</button></div>
+    </header>
     <div class="calendar__weekdays" aria-hidden="true">${['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((label, index) => `<span class="calendar__weekday${[0, 6].includes(index) ? ' calendar__weekday--weekend' : ''}">${label}</span>`).join('')}</div>
     <div class="calendar__days">${monthDays(state.calendarMonth).map((entry) => {
       const today = entry.key === state.today;
@@ -136,7 +139,7 @@ function calendarMarkup() {
       const hasEvents = Boolean(workspace.days[entry.key]?.events.length);
       return `<button class="calendar__day${!entry.inMonth ? ' calendar__day--outside' : ''}${entry.weekend ? ' calendar__day--weekend' : ''}${today ? ' calendar__day--today' : ''}${selected ? ' calendar__day--selected' : ''}${hasEvents ? ' calendar__day--planned' : ''}" type="button" data-date="${entry.key}" aria-pressed="${selected}" ${today ? 'aria-current="date"' : ''} aria-label="${formatDay(entry.key, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${hasEvents ? ', has plans' : ''}">${entry.number}</button>`;
     }).join('')}</div>
-    <footer class="calendar__footer"><span class="calendar__legend"><span></span> Today</span><button class="text-button" type="button" data-action="calendar-today">Back to today</button></footer>
+    <footer class="calendar__footer"><span class="calendar__legend"><span aria-hidden="true"></span> Today</span><button class="text-button" type="button" data-action="calendar-today">Back to today</button></footer>
   </section>`;
 }
 

@@ -101,3 +101,12 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 
 - Removed focus outlines and shadows from inputs, textareas and selects, including the custom checkbox focus outline. Removed focus-triggered border darkening and its dedicated transitions from all field groups.
 - Keyboard focus, automatic field focus, button/link focus indicators and other interaction animations remain functional. Reviewed the stylesheet's remaining focus selectors; this CSS-only change was not visually rechecked in a browser.
+
+## Calendar editorial layout — 2026-12-13
+
+- Replaced the white rounded calendar card with a transparent paper surface, a straight top rule, and fine horizontal separators for the month, weekdays and calendar weeks. The Calendar content panel is also transparent, exposing the existing paper texture.
+- Left-aligned the larger month title and smaller year; grouped previous/next month controls on the right using BEM elements. Dates continue to use Special Elite.
+- Selected dates use a translucent olive tint. A thin square marks today, matching the footer legend; planned dates retain their small dot. Out-of-month dates use muted text without fading the horizontal rules.
+- Kept the desktop two-column arrangement and mobile stack. Removed card padding at all breakpoints; date rows are 52 px on desktop, 48 px on mobile and 44 px on the narrowest screens.
+- Application syntax, all eight existing data/date tests and the diff whitespace check passed. Calendar data, event handlers, 24-hour form and local storage behavior were not changed.
+- Visual browser verification remains pending: Safari inspection timed out, then the Chrome inspection also timed out and reset the computer-use runtime. No existing user entries were changed during these attempts.

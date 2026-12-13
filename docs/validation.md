@@ -206,3 +206,10 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Ran the transaction-based SQL checks from `supabase/tests/rls.sql` against the live database. They passed owner read/write isolation, anonymous denial, replay-safe write IDs and stale-write rejection. All temporary test users/pages were rolled back.
 - Saved the production Site URL and three exact callback allowlist entries (GitHub Pages, localhost:5173 and 127.0.0.1:5173). Read only the publishable API key for frontend configuration; secret keys and database passwords were not copied into source.
 - Created Google Cloud project `daily-workspace-sunsun900101`. Google consent/provider configuration and end-to-end sign-in remain in progress; frontend cloud mode stays disabled until ready.
+
+## Google sign-in activation — 2026-12-13
+
+- Created the Google Web OAuth client with the production and two local origins plus the Supabase callback. The user entered the client credentials directly into Supabase; no client secret was added to the project.
+- Confirmed the Dashboard reports Google ENABLED and the public Auth settings endpoint returns `external.google: true`. Enabled the frontend integration.
+- All 18 regression tests passed, the production artifact built successfully, and the diff whitespace check passed.
+- The local Account sign-in button reached Google's account picker and consent screen for the intended Supabase project. It requested only name/profile photo/email. The first consent and final login/save/logout checks are pending user confirmation.

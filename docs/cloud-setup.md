@@ -19,7 +19,7 @@ The browser client is Supabase JS 2.120.0, self-hosted under `vendor/supabase/`.
 
 Use a Web application client in Google Cloud project `daily-workspace-sunsun900101`, with only the standard `openid`, email, and profile scopes. Add origins `https://sunsun900101.github.io`, `http://localhost:5173`, and `http://127.0.0.1:5173`. Add `https://pngnyoexcbxwdnycsclp.supabase.co/auth/v1/callback` as the authorized redirect URI. The Google client secret belongs only in Supabase's provider settings.
 
-Google's testing audience requires test users to be explicitly allowed. Publish the consent configuration when ready for wider use. Do not enable Gmail or Google Calendar access for this application.
+The preview starts with an External / Testing audience. Google exempts sign-in requests using only `openid`, email and profile from the test-user allowlist and seven-day authorization expiry; see [Manage App Audience](https://support.google.com/cloud/answer/15549945?hl=en). Adding other scopes changes those requirements. Do not enable Gmail or Google Calendar access for this application.
 
 The app uses PKCE and exchanges the callback query code before rendering account data. Codes and OAuth error parameters are removed from the address bar. No authentication tokens are placed in the app's hash routes.
 

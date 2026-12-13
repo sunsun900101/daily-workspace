@@ -216,3 +216,7 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Entered a temporary test value in an initially empty Today priority on `localhost:5173`. It survived reload and was read after a separate login on the deployed GitHub Pages origin, which has independent browser storage. Cleared that test value, confirmed the deployed account was synced, and used **Sync now** locally to verify the priority returned to blank. Existing guest records were not imported or changed.
 - Confirmed the deployed **Sign out** returned Account to **Guest mode** with an enabled sign-in button. The local session remained signed in. Verified Welcome's **set up today** opened the sign-in dialog and **Continue as a guest** returned to Home.
 - GitHub Actions run `49118755788` deployed commit `2f8c751` successfully. The live configuration returned HTTP 200 with cloud mode enabled. These checks used two browser origins on one computer; physical phone/tablet testing remains a user device check.
+
+## Sign-out destination — 2026-12-13
+
+- Successful sign-out now opens `#welcome`. Verified with the signed-in local session: sign-out cleared the account state and displayed the Welcome greeting and **set up today** control. JavaScript syntax and diff whitespace checks passed.

@@ -118,7 +118,7 @@ export function initializeAccount({ storage, onWorkspace, onChange }) {
     state.busy = false;
     if (error) { state.message = 'Could not sign out. Please reconnect and try again.'; changed(); return; }
     await activate(null, { force: true });
-    window.location.hash = 'account';
+    window.location.hash = 'welcome';
   }
 
   function downloadCopy() {

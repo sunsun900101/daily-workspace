@@ -171,7 +171,7 @@ h1:focus, main:focus { outline: none; }
 .task-row__remove:disabled { visibility: hidden; }
 .task-row--removing { pointer-events: none; }
 .focus__saved { max-width: var(--task-width); padding-right: calc(var(--task-action-width) + var(--task-gap)); }
-.bonus { padding: 32px 32px 64px; border-top: 1px solid var(--color-fine-line); margin: 0 32px; }
+.bonus { padding: 32px 32px 64px; margin: 0 32px; }
 .bonus .section-caption { color: var(--color-muted); }
 .task-list--bonus { margin-top: 20px; }
 .task-row--bonus { min-height: 60px; }
@@ -365,7 +365,7 @@ h1:focus, main:focus { outline: none; }
   .task-row__input { font-size: 20px; }
   .task-row__check { width: 18px; }
   .task-row__number { font-size: 11px; }
-  .bonus { margin: 32px 0 0; border-top: 0; padding: 0 8px 32px; }
+  .bonus { margin: 32px 0 0; padding: 0 8px 32px; }
   .task-list--bonus { margin-top: 20px; }
   .bonus__add { margin-top: 16px; }
   .welcome { min-height: calc(100svh - 100px); padding: 100px 24px 150px; }

@@ -238,9 +238,17 @@ function refreshReview(focusSelector, previousDay) {
 }
 
 function accountView() {
-  return pageLayout('account', `<section class="account" aria-labelledby="account-title"><div class="account__avatar"><img src="./images/flower.svg" alt="" width="76" height="73" /></div><h2 class="account__title" id="account-title">${escapeHTML(workspace.profile.name) || 'Your quiet corner.'}</h2><p class="account__status">Not signed in</p>
-    <form class="profile-form" id="profile-form"><label class="profile-form__label" for="profile-name">What should we call you?</label><div class="profile-form__row"><input class="profile-form__input" id="profile-name" name="name" type="text" value="${escapeHTML(workspace.profile.name)}" maxlength="60" placeholder="Your name" autocomplete="given-name" /><button class="button" type="submit">Save</button></div><p class="profile-form__feedback save-feedback" role="status"></p></form>
-    <div class="account__connection"><button class="button button--pill account__google" type="button" disabled><span class="account__google-mark" aria-hidden="true">G</span>Continue with Google</button><p class="account__connection-note">Google sign-in is coming later.</p><p class="account__privacy">For now, your pages stay in this browser.<br />Make yourself at home.</p></div><a class="text-button account__home" href="#home">— Back to your workspace —</a></section>`);
+  return pageLayout('account', `<section class="account" aria-labelledby="account-title">
+    <div class="account__avatar"><img src="./images/flower.svg" alt="" width="76" height="73" /></div>
+    <h2 class="account__title" id="account-title">Daily Workspace</h2>
+    <p class="account__status">Guest mode</p>
+    <p class="account__privacy">Your pages stay in this browser.<br />They aren't synced across devices.</p>
+    <div class="account__connection">
+      <button class="button button--pill account__google" type="button" aria-describedby="account-sign-in-note" disabled><span class="account__google-mark" aria-hidden="true">G</span>Sign in with Google</button>
+      <p class="account__connection-note" id="account-sign-in-note">Google sign-in is not available yet.</p>
+    </div>
+    <a class="text-button account__home" href="#home">— Back to your workspace —</a>
+  </section>`);
 }
 
 function render({ focus = false } = {}) {
@@ -506,11 +514,6 @@ main.addEventListener('submit', (event) => {
     refreshCalendar(editing ? `[data-edit-event="${record.id}"]` : '[name="hour"]', { eventsChanged: true, formChanged: true, highlightId: record.id });
     showSaveFeedback(main.querySelector('.event-entry__saved'), saved);
     announce(editing ? 'Your plan has been updated.' : 'A little space, set aside.');
-  } else if (form.id === 'profile-form') {
-    workspace.profile.name = form.elements.name.value.trim().slice(0, 60);
-    const saved = persist();
-    main.querySelector('.account__title').textContent = workspace.profile.name || 'Your quiet corner.';
-    showSaveFeedback(main.querySelector('.profile-form__feedback'), saved);
   }
 });
 

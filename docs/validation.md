@@ -166,3 +166,10 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Replaced the narrow desktop's fixed 150 px heading column with a content-aware minimum, so the unwrapped Calendar title retains the shared 20 px right padding before the separator.
 - Removed the narrow desktop overrides for page padding and column gap; both now inherit the larger desktop's 32 px spacing. The compact breakpoint ends below 1200 px, so 1200 px itself uses the larger desktop rules.
 - Reviewed the breakpoint cascade and passed the diff whitespace check. This CSS-only adjustment has not been visually rechecked in a browser.
+
+## Account guest state — 2026-12-13
+
+- Replaced the local display-name presentation with the flower, `Daily Workspace` and `Guest mode`, following the supplied specification's signed-out identity and the user's guest-state request.
+- Removed the name form, its submit branch and unused form styles. Existing profile names remain in stored data for compatibility; the storage key, schema and daily records are unchanged.
+- Added browser-only/no-device-sync copy. The disabled `Sign in with Google` control describes its unavailable state through an associated note. The Home return link remains available; no authentication or simulated signed-in state was added.
+- Application syntax, all eight existing data/date tests and diff whitespace checks passed. Checked that no profile form hooks remain. This change has not been visually rechecked in a browser.

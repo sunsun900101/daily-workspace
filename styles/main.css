@@ -305,18 +305,12 @@ h1:focus, main:focus { outline: none; }
 .journal__reading { min-height: 72px; margin-top: 12px; padding: 0 4px; font-size: 16px; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
 .journal__empty { color: var(--color-muted); font-size: 13px; font-style: italic; }
 
-/* Account has an honest local profile, with Google deliberately deferred. */
+/* Account: guest status and local-only pages, with Google sign-in deferred. */
 .account { max-width: 580px; margin: 0 auto; padding: 64px 48px 32px; text-align: center; }
 .account__avatar { display: grid; place-items: center; width: 126px; height: 126px; border: 1px solid var(--color-line); border-radius: 50%; margin: 0 auto 24px; }
 .account__avatar img { width: 64px; height: auto; }
 .account__title { font-weight: 400; font-size: 29px; overflow-wrap: anywhere; }
 .account__status { margin-top: 12px; color: var(--color-muted); font-size: 13px; }
-.profile-form { margin-top: 40px; text-align: left; }
-.profile-form__label { font-size: 13px; color: var(--color-secondary); }
-.profile-form__row { display: flex; gap: 16px; align-items: center; margin-top: 8px; }
-.profile-form__input { width: 100%; min-width: 0; height: 44px; padding: 8px 0; border: 0; border-bottom: 1px dashed var(--color-line); background: transparent; font-size: 18px; }
-.profile-form__row .button { font-size: 13px; }
-.profile-form__feedback { min-height: 16px; margin-top: 12px; color: var(--color-muted); font-size: 11px; text-align: left; }
 .account__connection { margin-top: 28px; padding-top: 32px; border-top: 1px dashed var(--color-line); }
 .account__google { min-height: 48px; gap: 16px; font-size: 14px; }
 .account__google-mark { font-family: Arial, sans-serif; font-size: 20px; font-weight: 600; }

@@ -21,7 +21,7 @@ The project uses HTML, CSS and native JavaScript modules. There are no npm depen
 - Today: three fixed priorities, bonus inputs revealed one at a time with Add, editable text, completion without strikethrough or reordering.
 - Calendar: month navigation, date selection, today/selected/planned states, chronological events, a simple time-and-text entry row, editing, removal and undo. Time uses separate 00–23 hour and 00–59 minute selectors; the timeline also uses 24-hour notation.
 - Review: today's blank/gratitude notes at the top, followed by a date selector that starts on yesterday and also includes today. Selected-day priorities are read-only; journal edits save to their date, and both views stay in sync when today is selected.
-- Account: a local display name and an explicitly disabled Google sign-in control.
+- Account: a guest state with the flower mark, `Guest mode`, a browser-only storage explanation, and an explicitly disabled Google sign-in control.
 - Local browser persistence, separate daily records, and a notice if saving is unavailable.
 - Desktop vertical masthead, mobile header/back navigation, keyboard focus states, labelled controls, and reduced-motion support.
 
@@ -53,6 +53,8 @@ The user's request takes precedence over the attached design document: the UI is
 The paper textures, flower and sun are exported from the supplied Figma file. Noto Serif TC is bundled for primary text, and Special Elite for dates and times. Both load from `fonts/` through `styles/fonts.css`, with no external font or CDN requests. Text entered by the user can be in any language. Font sources and licenses are listed in `fonts/README.md`.
 
 Data is stored in `localStorage` under `daily-workspace.v1`, scoped to this browser and origin. It is not synced, encrypted, or sent to a server. Clearing site data removes it; switching the local hostname or port creates a separate workspace. No Google login, Google Calendar sync, backend, analytics or sample user records are included.
+
+Account currently presents every visitor as a guest. The former local display-name editor has been removed; previously stored names remain in the data for compatibility but are not displayed or used as an authenticated identity. Daily records keep the existing storage key and schema.
 
 The current stored schema is version 2, using the original storage key to retain existing data. Version 1 records migrate on load: trailing empty bonus placeholders are removed, written tasks keep their positions, and newly added blank rows are preserved in version 2.
 

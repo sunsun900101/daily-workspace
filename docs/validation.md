@@ -190,3 +190,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Expanded ignore rules for credential files, private keys, local agent/cloud/deployment configuration, logs, databases and private export directories. Verified 41 ignored path examples and 10 allowed source/configuration examples, including future Supabase migrations.
 - Ignore rules do not remove previously tracked files or historical content. The existing README ignore entry still matches tracked documentation; no documentation was removed from history. Commit author metadata uses a regular email address and will accompany any push; author history was not rewritten.
 - No remote is configured, and no push or deployment was performed during this review.
+
+## Pages deployment and cloud integration preparation — 2026-12-13
+
+- Added a GitHub Actions test/build/deploy workflow and an explicit public-asset build. Verified all local CSS asset references, including both TTF fonts. The artifact excludes development scripts, tests, SQL, exports and macOS AppleDouble metadata.
+- Added a pinned, integrity-checked, self-hosted Supabase client, PKCE callback handling, signed-in Account controls, separate guest/account storage and explicit insert-only guest import. Cloud configuration remains empty until a Supabase project and Google provider are configured.
+- Added a private daily-page migration with per-user RLS, owner-checked compare-and-swap writes and retry IDs. A scoped local outbox preserves pending changes across reloads and account switches; conflicts offer backup and explicit cloud-copy recovery.
+- All 18 data/date/sync tests passed, including lost-response retry, concurrent edits, typing during a save, guest import, account isolation and unavailable local storage. JavaScript syntax and diff whitespace checks passed. Credential-pattern review of tracked and new source files found no provider credentials or private keys.
+- Observed the updated Guest Account page load successfully in Chrome on localhost. Broader visual checks were interrupted by active browser changes. Live Google OAuth, applied RLS policies and cross-device round trips remain pending the Supabase connection/provider setup; mocked repository tests do not verify those external services.

@@ -6,6 +6,7 @@
   "description": "A quiet space to plan, focus, and reflect.",
   "scripts": {
     "start": "python3 scripts/serve.py",
+    "build": "python3 scripts/build.py",
     "test": "node --test tests/*.test.js"
   }
 }

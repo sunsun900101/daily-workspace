@@ -1,8 +1,9 @@
 import { dateKey, parseDay, shiftDay, shiftMonth, monthDays, formatDay, formatTime, isPastEvent, greeting } from './dates.js';
-import { loadWorkspace, saveWorkspace, emptyDay, ensureDay, updateTask, addBonus, removeEmptyBonus, saveEvent, removeEvent, hasRecord } from './store.js';
+import { loadWorkspace, emptyDay, ensureDay, updateTask, addBonus, removeEmptyBonus, saveEvent, removeEvent, hasRecord } from './store.js';
 import { fitBrandRail } from './brand-rail.js';
 import { animateElement } from './motion.js';
 import { initializeSignIn } from './sign-in.js';
+import { initializeAccount, syncMessages } from './account.js';
 
 const main = document.querySelector('.workspace__main');
 const shell = document.querySelector('.workspace');
@@ -11,11 +12,24 @@ const announcement = document.querySelector('.announcement');
 const signIn = initializeSignIn(document.querySelector('.sign-in'));
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
-const workspace = loadWorkspace(storage);
+let workspace = loadWorkspace(storage);
 const state = {
   today: dateKey(), calendarDay: dateKey(), calendarMonth: dateKey(), reviewDay: shiftDay(dateKey(), -1),
   drafts: {}, removed: null, page: '', transition: false,
 };
+const account = initializeAccount({
+  storage,
+  onWorkspace(value) {
+    workspace = value;
+    state.drafts = {};
+    state.removed = null;
+    render();
+  },
+  onChange() {
+    updateAccountStatus();
+    if (state.page === 'account' || main.querySelector('.cloud-loading')) render();
+  },
+});
 const pages = {
   today: { name: 'Today', subtitle: 'Daily Focus', line: 'Three things that matter today.' },
   calendar: { name: 'Calendar', subtitle: 'To-do List', line: 'Keep your own daylog.' },
@@ -34,9 +48,24 @@ const icon = (name, extraClass = '') => {
 };
 
 function persist() {
-  const saved = saveWorkspace(storage, workspace);
-  document.querySelector('.save-notice').hidden = saved;
-  return saved;
+  const saved = account.persist(workspace);
+  if (!account.state.user) {
+    const notice = document.querySelector('.save-notice');
+    notice.textContent = 'Your changes are here for now, but this browser cannot save them. Keep this tab open.';
+    notice.hidden = saved;
+  }
+  return saved ? (account.state.user ? 'local' : true) : false;
+}
+
+function updateAccountStatus() {
+  const value = account.state;
+  for (const button of document.querySelectorAll('[data-google-sign-in]')) button.disabled = !value.enabled || value.initializing || value.busy;
+  const note = document.querySelector('.sign-in__note');
+  note.textContent = value.message || (value.enabled ? 'Sign in to keep your pages across devices.' : 'Google sign-in is not available yet.');
+  const notice = document.querySelector('.save-notice');
+  const problem = value.user && ['offline', 'conflict', 'local-error'].includes(value.status);
+  notice.hidden = !problem;
+  if (problem) notice.innerHTML = `${escapeHTML(syncMessages[value.status])} <a href="#account">Open Account</a>`;
 }
 
 function announce(message) { announcement.textContent = message; }
@@ -50,7 +79,7 @@ function showSaveFeedback(element, saved, delay = 0) {
   feedbackTimers.set(element, timers);
   timers.show = window.setTimeout(() => {
     if (!element.isConnected) return;
-    element.textContent = saved ? 'Saved' : 'Here for now. Keep this tab open.';
+    element.textContent = saved === 'local' ? 'Saved on this device' : saved ? 'Saved' : 'Here for now. Keep this tab open.';
     element.classList.add('save-feedback--visible');
     if (saved) timers.hide = window.setTimeout(() => element.classList.remove('save-feedback--visible'), 1600);
   }, saved ? delay : 0);
@@ -240,15 +269,28 @@ function refreshReview(focusSelector, previousDay) {
 }
 
 function accountView() {
+  const { user, enabled, initializing, loading, busy, status, message } = account.state;
+  const unavailable = !enabled || initializing || busy;
+  const name = user?.user_metadata?.full_name || user?.user_metadata?.name || 'Your workspace';
   return pageLayout('account', `<section class="account" aria-labelledby="account-title">
     <div class="account__avatar"><img src="./images/flower.svg" alt="" width="76" height="73" /></div>
-    <h2 class="account__title" id="account-title">Daily Workspace</h2>
-    <p class="account__status">Guest mode</p>
+    <h2 class="account__title" id="account-title">${user ? escapeHTML(name) : 'Daily Workspace'}</h2>
+    <p class="account__status">${user ? 'Signed in with Google' : 'Guest mode'}</p>
+    ${user ? `<p class="account__email">${escapeHTML(user.email)}</p>
+    <p class="account__privacy">A private space, wherever you are.<br />Your pages sync across your devices.</p>
+    <p class="account__sync" role="status">${escapeHTML(message || syncMessages[status] || '')}</p>
+    <div class="account__actions">
+      <button class="text-button" type="button" data-account-action="retry-cloud" ${busy ? 'disabled' : ''}>${loading ? 'Retry' : 'Sync now'}</button>
+      <button class="text-button" type="button" data-account-action="download-pages" ${loading ? 'disabled' : ''}>Download a copy</button>
+      ${status === 'conflict' ? '<button class="text-button" type="button" data-account-action="use-cloud-copy">Load cloud copy</button>' : ''}
+    </div>
+    ${account.guestCount() ? `<div class="account__import"><p>You have guest pages in this browser. Importing adds days that aren't already in your account.</p><button class="button" type="button" data-account-action="import-guest" ${busy || loading ? 'disabled' : ''}>Import guest pages</button></div>` : ''}
+    <button class="text-button account__sign-out" type="button" data-account-action="sign-out" ${busy ? 'disabled' : ''}>Sign out</button>` : `
     <p class="account__privacy">Your pages stay in this browser.<br />They aren't synced across devices.</p>
     <div class="account__connection">
-      <button class="button button--pill account__google" type="button" aria-describedby="account-sign-in-note" disabled><span class="account__google-mark" aria-hidden="true">G</span>Sign in with Google</button>
-      <p class="account__connection-note" id="account-sign-in-note">Google sign-in is not available yet.</p>
-    </div>
+      <button class="button button--pill account__google" type="button" data-google-sign-in aria-describedby="account-sign-in-note" ${unavailable ? 'disabled' : ''}><span class="account__google-mark" aria-hidden="true">G</span>Sign in with Google</button>
+      <p class="account__connection-note" id="account-sign-in-note">${escapeHTML(message || (enabled ? 'Sign in to keep your pages across devices.' : 'Google sign-in is not available yet.'))}</p>
+    </div>`}
     <a class="text-button account__home" href="#home">— Back to your workspace —</a>
   </section>`);
 }
@@ -265,7 +307,9 @@ function render({ focus = false } = {}) {
     if (link.hash === `#${page}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  main.innerHTML = ({ welcome: welcomeView, home: homeView, today: todayView, calendar: calendarView, review: reviewView, account: accountView })[page]();
+  const loading = (account.state.initializing || account.state.loading) && ['today', 'calendar', 'review'].includes(page);
+  main.innerHTML = loading ? pageLayout(page, `<section class="cloud-loading" aria-live="polite"><p>${escapeHTML(account.state.message || 'Opening your pages…')}</p><div class="cloud-loading__actions"><a class="text-button" href="#account">Open Account</a></div></section>`) : ({ welcome: welcomeView, home: homeView, today: todayView, calendar: calendarView, review: reviewView, account: accountView })[page]();
+  updateAccountStatus();
   document.title = `${page in pages ? `${pages[page].name} — ` : ''}Daily Workspace`;
   if (focus) main.querySelector('h1')?.focus({ preventScroll: true });
 }
@@ -347,7 +391,8 @@ main.addEventListener('click', async (event) => {
   const action = event.target.closest('[data-action]')?.dataset.action;
   switch (action) {
     case 'open-sign-in':
-      signIn.open();
+      if (account.state.user) window.location.hash = 'home';
+      else signIn.open();
       break;
     case 'add-bonus': {
       if (!addBonus(workspace, state.today)) return;
@@ -540,3 +585,4 @@ document.addEventListener('visibilitychange', syncDate);
 window.setInterval(syncDate, 60_000);
 fitBrandRail(document.querySelector('.brand-rail'));
 render();
+account.start();

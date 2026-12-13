@@ -5,6 +5,7 @@ node_modules/
 .env.*
 __pycache__/
 test-results/
+dist/
 
 # Local credentials and private keys
 *.env

@@ -39,7 +39,7 @@
       </button>
       <div class="sign-in__content">
         <h2 class="sign-in__title" id="sign-in-title" tabindex="-1" autofocus>Welcome to Daily Workspace</h2>
-        <button class="button button--pill sign-in__google" type="button" aria-label="Continue with Google" aria-describedby="sign-in-note" disabled>
+        <button class="button button--pill sign-in__google" type="button" data-google-sign-in aria-label="Continue with Google" aria-describedby="sign-in-note" disabled>
           Continue with <span class="sign-in__google-word" aria-hidden="true"><span class="sign-in__google-letter sign-in__google-letter--blue">G</span><span class="sign-in__google-letter sign-in__google-letter--red">o</span><span class="sign-in__google-letter sign-in__google-letter--yellow">o</span><span class="sign-in__google-letter sign-in__google-letter--blue">g</span><span class="sign-in__google-letter sign-in__google-letter--green">l</span><span class="sign-in__google-letter sign-in__google-letter--red">e</span></span>
         </button>
         <p class="sign-in__note" id="sign-in-note">Google sign-in is not available yet.</p>
@@ -48,7 +48,7 @@
           <p>No account needed to get started.</p>
           <details class="sign-in__privacy">
             <summary class="sign-in__privacy-toggle">Privacy Policy</summary>
-            <p class="sign-in__privacy-copy">Your entries stay in this browser and aren't synced across devices. Clearing this site's data removes them. Google sign-in is not available yet, and no Google account information is collected.</p>
+            <p class="sign-in__privacy-copy">Guest pages stay in this browser. When you sign in with Google, your name and email identify your account, and your pages are stored with Supabase to sync across devices. A local copy keeps unsynced changes safe. Guest pages are only uploaded when you choose to import them. We do not request access to Gmail or Google Calendar. Clearing this site's data removes local pages and unsynced changes.</p>
           </details>
         </footer>
       </div>

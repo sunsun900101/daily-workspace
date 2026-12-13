@@ -198,3 +198,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Added a private daily-page migration with per-user RLS, owner-checked compare-and-swap writes and retry IDs. A scoped local outbox preserves pending changes across reloads and account switches; conflicts offer backup and explicit cloud-copy recovery.
 - All 18 data/date/sync tests passed, including lost-response retry, concurrent edits, typing during a save, guest import, account isolation and unavailable local storage. JavaScript syntax and diff whitespace checks passed. Credential-pattern review of tracked and new source files found no provider credentials or private keys.
 - Observed the updated Guest Account page load successfully in Chrome on localhost. Broader visual checks were interrupted by active browser changes. Live Google OAuth, applied RLS policies and cross-device round trips remain pending the Supabase connection/provider setup; mocked repository tests do not verify those external services.
+
+## Live deployment and database checks — 2026-12-13
+
+- Pushed all 29 commits through `84f306a` to `sunsun900101/daily-workspace`. GitHub Actions run `49116157608` passed and deployed `https://sunsun900101.github.io/daily-workspace/`. Verified HTTP 200 for the entry page, app script, styles, Supabase bundle and the large Noto Serif TC font (the initial Python font request timed out; a subsequent curl HEAD returned 200 and the correct 16,851,596-byte length).
+- Created the new free Supabase project `pngnyoexcbxwdnycsclp` in Tokyo. Applied the workspace migration through the project's SQL editor; it returned success.
+- Ran the transaction-based SQL checks from `supabase/tests/rls.sql` against the live database. They passed owner read/write isolation, anonymous denial, replay-safe write IDs and stale-write rejection. All temporary test users/pages were rolled back.
+- Saved the production Site URL and three exact callback allowlist entries (GitHub Pages, localhost:5173 and 127.0.0.1:5173). Read only the publishable API key for frontend configuration; secret keys and database passwords were not copied into source.
+- Created Google Cloud project `daily-workspace-sunsun900101`. Google consent/provider configuration and end-to-end sign-in remain in progress; frontend cloud mode stays disabled until ready.

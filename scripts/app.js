@@ -19,10 +19,12 @@ const state = {
 };
 const account = initializeAccount({
   storage,
-  onWorkspace(value) {
+  onWorkspace(value, { reset = false } = {}) {
     workspace = value;
-    state.drafts = {};
-    state.removed = null;
+    if (reset) {
+      state.drafts = {};
+      state.removed = null;
+    }
     render();
   },
   onChange() {

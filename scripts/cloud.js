@@ -1,6 +1,6 @@
 import { cloudConfig } from './config.js';
 
-export const cloudEnabled = /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cloudConfig.url) && /^sb_publishable_[A-Za-z0-9_-]+$/.test(cloudConfig.publishableKey);
+export const cloudEnabled = cloudConfig.enabled === true && /^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cloudConfig.url) && /^sb_publishable_[A-Za-z0-9_-]+$/.test(cloudConfig.publishableKey);
 
 export async function createCloud() {
   if (!cloudEnabled) return null;

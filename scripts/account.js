@@ -28,7 +28,7 @@ export function initializeAccount({ storage, onWorkspace, onChange }) {
     state.loading = Boolean(user);
     state.message = '';
     state.status = user ? 'loading' : 'guest';
-    onWorkspace(user ? emptyWorkspace() : loadWorkspace(storage));
+    onWorkspace(user ? emptyWorkspace() : loadWorkspace(storage), { reset: true });
     changed();
     if (!user) return;
     const current = new CloudStore({

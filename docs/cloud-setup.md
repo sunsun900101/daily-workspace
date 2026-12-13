@@ -6,9 +6,9 @@ The browser client is Supabase JS 2.120.0, self-hosted under `vendor/supabase/`.
 
 ## Supabase project
 
-1. Create a free project and apply `supabase/migrations/202612130001_workspace.sql`.
+1. Create a free project and apply `supabase/migrations/202612130001_workspace.sql`. The Daily Workspace project is `pngnyoexcbxwdnycsclp` in Tokyo (`ap-northeast-1`). The migration was applied and `supabase/tests/rls.sql` passed on 2026-12-13; the test transaction rolled back all temporary users and pages.
 2. Set the project URL and **publishable** key in `scripts/config.js`. These values are public. Secret keys, service-role keys, database passwords, and Google client secrets must never enter the repository or browser bundle.
-3. Enable Google in Authentication → Sign In / Providers. Store the Google Web application's client ID and secret there.
+3. Enable Google in Authentication → Sign In / Providers. Store the Google Web application's client ID and secret there. Set `enabled: true` in `scripts/config.js` only when this setup is complete.
 4. Set the Auth Site URL to `https://sunsun900101.github.io/daily-workspace/index.html`.
 5. Add these exact Auth redirect URLs:
    - `https://sunsun900101.github.io/daily-workspace/index.html`
@@ -17,7 +17,7 @@ The browser client is Supabase JS 2.120.0, self-hosted under `vendor/supabase/`.
 
 ## Google OAuth client
 
-Use a Web application client with only the standard `openid`, email, and profile scopes. Add origins `https://sunsun900101.github.io`, `http://localhost:5173`, and `http://127.0.0.1:5173`. Add the Supabase project's `/auth/v1/callback` URL as the authorized redirect URI. The Google client secret belongs only in Supabase's provider settings.
+Use a Web application client in Google Cloud project `daily-workspace-sunsun900101`, with only the standard `openid`, email, and profile scopes. Add origins `https://sunsun900101.github.io`, `http://localhost:5173`, and `http://127.0.0.1:5173`. Add `https://pngnyoexcbxwdnycsclp.supabase.co/auth/v1/callback` as the authorized redirect URI. The Google client secret belongs only in Supabase's provider settings.
 
 Google's testing audience requires test users to be explicitly allowed. Publish the consent configuration when ready for wider use. Do not enable Gmail or Google Calendar access for this application.
 

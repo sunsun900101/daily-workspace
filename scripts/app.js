@@ -197,7 +197,7 @@ function journalMarkup(key, context) {
     ${[['blank', 'A moment you left open.'], ['gratitude', 'Something small, worth keeping.']].map(([field, prompt]) => {
       const name = isToday ? `Today's ${field}` : field === 'blank' ? 'Blank' : 'Gratitude';
       const id = `journal-${context}-${field}`;
-      return `<label class="journal__field" for="${id}"><span class="journal__label">— ${name}.</span><span class="journal__prompt">${prompt}</span><textarea class="journal__input" id="${id}" data-journal="${field}" data-journal-date="${key}" rows="3" maxlength="4000" spellcheck="true">${escapeHTML(record[field])}</textarea></label>`;
+      return `<label class="journal__field" for="${id}"><span class="journal__label">— ${name}.</span>${isToday ? `<span class="journal__prompt">${prompt}</span>` : ''}<textarea class="journal__input" id="${id}" data-journal="${field}" data-journal-date="${key}" rows="${isToday ? 4 : 2}" maxlength="4000" spellcheck="true">${escapeHTML(record[field])}</textarea></label>`;
     }).join('')}
     <p class="journal__saved save-feedback" role="status"></p>
   </section>`;

@@ -124,3 +124,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Added a BEM `bonus__actions` wrapper and changed the desktop section divider to a fine solid rule. The readonly Review task list retains its existing layout; task storage and completion behavior are unchanged.
 - Inspected the complete desktop layout at a 1440 × 1024 iframe viewport in Chrome, with the 402 px mobile preview partially visible beside it. The tool returned to the original browser tab during the attempted Bonus interaction check; complete mobile and Bonus interaction verification remain pending.
 - Application syntax, all eight existing data/date tests and diff whitespace checks passed. Input focus effects, strikethroughs and Bonus save messages remain absent.
+
+## Review writing and archive hierarchy — 2026-12-13
+
+- Today's blank and gratitude editors now provide four visible rows, a 144 px minimum writing height, larger labels and generous space between fields. Their existing prompts remain above the writing areas.
+- The selected-date summary uses two-row editors with a 72 px minimum height and omits repeated writing prompts. Readonly tasks use aligned number/content columns, 44 px rows and smaller type; bonus text remains secondary.
+- The date label and controls form a compact header above the summary, with an understated bottom rule. A fine horizontal divider separates today's writing from the archive; desktop summary columns use whitespace between them, and mobile stacks them with a fine separator.
+- Yesterday remains the initial selection; today is still selectable. Editing, date-specific storage, synchronization between both copies of today's reflections and the summary transition were not changed. Textareas remain vertically resizable and retain their full stored content.
+- Application syntax, all eight existing data/date tests and diff whitespace checks passed. Visual verification remains pending because the computer tool could not keep the independent Review preview active; no user entries were edited during this attempt.

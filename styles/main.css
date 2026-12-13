@@ -123,11 +123,8 @@ h1:focus, main:focus { outline: none; }
 .welcome__weather { display: inline-block; width: 17px; height: 17px; margin-left: 12px; vertical-align: baseline; }
 .welcome__date { margin-top: 16px; font-family: var(--font-typewriter); font-size: 13px; letter-spacing: .025em; }
 .welcome__description { margin-top: 48px; font-size: 20px; line-height: 1.6; animation-delay: 650ms; }
-.welcome__button { margin-top: 48px; padding: 14px 20px; border-color: var(--color-line); animation-delay: 1300ms; transition: border-color 220ms ease; }
-.welcome__button:hover:not(:disabled) { background: transparent; border-color: var(--color-selected); color: var(--color-ink); }
-@supports (-webkit-text-stroke: .5px #1f1f1f) {
-  .welcome__button:hover:not(:disabled) { color: transparent; -webkit-text-stroke: .5px var(--color-ink); }
-}
+.welcome__button { margin-top: 48px; padding: 14px 20px; border-color: var(--color-line); animation-delay: 1300ms; transition: border-color 220ms ease, text-shadow 220ms ease; }
+.welcome__button:hover:not(:disabled) { background: transparent; border-color: var(--color-selected); color: var(--color-ink); text-shadow: 0 1px 3px rgb(31 31 31 / 28%); }
 .welcome__button:focus-visible { animation: none; }
 .welcome__flower { position: absolute; top: -48px; right: 8px; width: 108px; height: auto; transform: rotate(-9deg); animation: flower-arrive 800ms ease both; }
 .welcome__footnote { position: absolute; bottom: 35px; right: 40px; color: var(--color-muted); font-size: 10px; }

@@ -180,13 +180,18 @@ function calendarView() {
 function dateSelector() {
   const latest = state.today;
   return `<div class="review-selector" role="group" aria-label="Choose a review date">
-    <label class="review-selector__label" for="review-date">Select date</label>
+    <label class="review-selector__label" for="review-date">Revisit a day</label>
     <div class="review-selector__controls">
       <button class="icon-button" type="button" data-action="previous-review" aria-label="Previous day">${icon('back')}</button>
-      <input class="review-selector__input" id="review-date" type="date" value="${state.reviewDay}" max="${latest}" data-review-date />
+      <input class="review-selector__input" id="review-date" type="date" value="${state.reviewDay}" max="${latest}" aria-describedby="review-date-hint" data-review-date />
       <button class="icon-button" type="button" data-action="next-review" aria-label="Next day" ${state.reviewDay >= latest ? 'disabled' : ''}>${icon('next')}</button>
     </div>
+    <p class="review-selector__hint" id="review-date-hint">Choose a date to revisit your tasks and reflections.</p>
   </div>`;
+}
+
+function journalReadingMarkup(value) {
+  return value.trim() ? escapeHTML(value) : '<span class="journal__empty">Left open.</span>';
 }
 
 function journalMarkup(key, context) {
@@ -197,9 +202,10 @@ function journalMarkup(key, context) {
     ${[['blank', 'A moment you left open.'], ['gratitude', 'Something small, worth keeping.']].map(([field, prompt]) => {
       const name = isToday ? `Today's ${field}` : field === 'blank' ? 'Blank' : 'Gratitude';
       const id = `journal-${context}-${field}`;
-      return `<label class="journal__field" for="${id}"><span class="journal__label">${isToday ? '' : '— '}${name}.</span>${isToday ? `<span class="journal__prompt">${prompt}</span>` : ''}<textarea class="journal__input" id="${id}" data-journal="${field}" data-journal-date="${key}" rows="${isToday ? 4 : 2}" maxlength="4000" spellcheck="true">${escapeHTML(record[field])}</textarea></label>`;
+      if (!isToday) return `<div class="journal__field"><h3 class="journal__label" id="${id}-label">— ${name}.</h3><p class="journal__reading" id="${id}" data-journal-reading="${field}" data-journal-date="${key}" aria-labelledby="${id}-label">${journalReadingMarkup(record[field])}</p></div>`;
+      return `<label class="journal__field" for="${id}"><span class="journal__label">${name}.</span><span class="journal__prompt">${prompt}</span><textarea class="journal__input" id="${id}" data-journal="${field}" data-journal-date="${key}" rows="4" maxlength="4000" spellcheck="true">${escapeHTML(record[field])}</textarea></label>`;
     }).join('')}
-    <p class="journal__saved save-feedback" role="status"></p>
+    ${isToday ? '<p class="journal__saved save-feedback" role="status"></p>' : ''}
   </section>`;
 }
 
@@ -441,12 +447,13 @@ main.addEventListener('input', (event) => {
     if (remove) remove.disabled = Boolean(value.text.trim());
     showSaveFeedback(row.closest('section').querySelector('.save-feedback'), persist(), 400);
   } else if (field.matches('[data-journal]')) {
+    if (!field.closest('.journal--today') || field.dataset.journalDate !== state.today) return;
     ensureDay(workspace, field.dataset.journalDate)[field.dataset.journal] = field.value;
     const saved = persist();
-    // Today's editor and today's selected summary share the same daily record.
-    for (const input of main.querySelectorAll('[data-journal]')) {
-      if (input.dataset.journalDate !== field.dataset.journalDate || input.dataset.journal !== field.dataset.journal) continue;
-      if (input !== field) input.value = field.value;
+    // The selected summary displays today's changes without becoming editable.
+    for (const reading of main.querySelectorAll('[data-journal-reading]')) {
+      if (reading.dataset.journalDate !== field.dataset.journalDate || reading.dataset.journalReading !== field.dataset.journal) continue;
+      reading.innerHTML = journalReadingMarkup(field.value);
     }
     showSaveFeedback(field.closest('.journal').querySelector('.journal__saved'), saved, 400);
     main.querySelector('.reflection__empty').hidden = hasRecord(day(state.reviewDay));

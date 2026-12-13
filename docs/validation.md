@@ -138,3 +138,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Added transparent dashed-line backgrounds to all Review textareas using ink at 15% opacity. The 4 px dashes repeat every 8 px horizontally without covering the paper texture.
 - Line spacing shares a CSS variable with text line-height: 36 px for today's editors and 28 px for selected-date editors. The pattern repeats when resized and uses local background attachment to follow textarea scrolling.
 - The embedded SVG passed XML parsing and the diff whitespace check passed. No standalone bottom border or focus effect was added. Visual scrolling/alignment verification remains pending.
+
+## Read-only Review history — 2026-12-13
+
+- Set the history section's top and bottom padding to 40 px at every breakpoint. Kept its existing horizontal spacing and left-aligned date controls.
+- Renamed the date label to `Revisit a day` and added `Choose a date to revisit your tasks and reflections.` below it, connected to the date input through `aria-describedby`.
+- Replaced the selected day's reflection editors with selectable text that preserves line breaks and wraps long entries. Empty reflections show `Left open.`; the history no longer includes editing guides or save feedback. Yesterday remains the default, and today remains selectable.
+- Only today's upper journal can save changes. When today is selected below, the read-only summary updates immediately from the upper editor. Stored text is escaped before rendering.
+- Application syntax, all eight existing data/date tests and diff whitespace checks passed. Visual and interactive browser verification remains pending because opening an independent Chrome preview timed out; no existing user entries were changed.

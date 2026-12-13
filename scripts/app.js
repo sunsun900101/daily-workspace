@@ -84,7 +84,7 @@ function welcomeView() {
         <p class="welcome__date"><time datetime="${state.today}">${formatDay(state.today, { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' })}</time></p>
       </header>
       <p class="welcome__description">A quiet space to plan,<br />focus, and reflect.</p>
-      <a class="button welcome__button" href="#home">Enter your workspace</a>
+      <a class="button welcome__button" href="#home">set up today</a>
     </div>
     <p class="welcome__footnote">Less to do. More room to be.</p>
   </section>`;

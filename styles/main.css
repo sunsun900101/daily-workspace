@@ -263,7 +263,7 @@ h1:focus, main:focus { outline: none; }
 .review-selector__controls { display: flex; align-items: center; }
 .review-selector__input { width: 138px; min-width: 0; min-height: 44px; padding: 4px; border: 0; background: transparent; font-family: var(--font-typewriter); font-size: 12px; color: var(--color-selected); }
 .review-selector__hint { width: 100%; color: var(--color-muted); font-size: 11px; line-height: 1.6; }
-.reflection { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+.reflection { display: flex; flex-direction: column; gap: 24px; }
 .reflection__tasks { min-width: 0; }
 .task-list--readonly { margin-top: 12px; }
 .task-list--readonly .task-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; min-height: 44px; gap: 8px; }
@@ -273,6 +273,7 @@ h1:focus, main:focus { outline: none; }
 .reflection__bonus-title { margin-top: 24px; }
 .reflection__empty { margin-top: 16px; font-size: 12px; color: var(--color-muted); font-style: italic; line-height: 1.6; }
 .journal { min-width: 0; }
+.journal--selected { padding: 24px 0 0; border-top: 1px solid var(--color-fine-line); }
 .journal__field { display: block; }
 .journal__field + .journal__field { margin-top: 24px; }
 .journal__label { display: block; font-size: 14px; font-weight: 500; }
@@ -354,7 +355,6 @@ h1:focus, main:focus { outline: none; }
   .page--review .page__content { padding: 32px 24px; }
   .review-today { padding: 0 0 40px; }
   .review-history { padding: 40px 0; }
-  .reflection { gap: 24px; }
 }
 
 /* At tablet/mobile widths, the masthead becomes horizontal and pages return home. */
@@ -433,8 +433,6 @@ h1:focus, main:focus { outline: none; }
   .review-today { padding: 0 0 40px; }
   .review-history { padding: 40px 0; }
   .review-selector { margin-bottom: 24px; }
-  .reflection { display: flex; flex-direction: column; gap: 24px; }
-  .journal--selected { padding: 24px 0 0; border-top: 1px solid var(--color-fine-line); }
   .journal--today .journal__label { font-size: 17px; }
   .journal--today .journal__field + .journal__field { margin-top: 40px; }
   .account { padding: 0 8px 16px; max-width: 420px; }

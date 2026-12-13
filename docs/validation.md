@@ -146,3 +146,9 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Replaced the selected day's reflection editors with selectable text that preserves line breaks and wraps long entries. Empty reflections show `Left open.`; the history no longer includes editing guides or save feedback. Yesterday remains the default, and today remains selectable.
 - Only today's upper journal can save changes. When today is selected below, the read-only summary updates immediately from the upper editor. Stored text is escaped before rendering.
 - Application syntax, all eight existing data/date tests and diff whitespace checks passed. Visual and interactive browser verification remains pending because opening an independent Chrome preview timed out; no existing user entries were changed.
+
+## Review summary in one column — 2026-12-13
+
+- Applied the existing mobile summary layout at every viewport: tasks and bonus first, followed by blank and gratitude. Shared the 24 px section gap and the journal's top separator/spacing across breakpoints.
+- Removed redundant responsive overrides. The history's 40 px vertical padding, date guidance and read-only behavior remain unchanged.
+- Reviewed the responsive CSS cascade and passed the diff whitespace check. This CSS-only adjustment was not visually rechecked in a browser.

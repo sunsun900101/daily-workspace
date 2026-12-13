@@ -340,10 +340,9 @@ h1:focus, main:focus { outline: none; }
   .planner__calendar { padding-left: 48px; }
 }
 
-@media (min-width: 961px) and (max-width: 1200px) {
+@media (min-width: 961px) and (width < 1200px) {
   :root { --rail-width: 90px; }
-  .page { padding: 0 24px; }
-  .page__layout { grid-template-columns: 150px minmax(0, 1fr); gap: 24px; }
+  .page__layout { grid-template-columns: minmax(max-content, 18%) minmax(0, 1fr); }
   .page-heading__title { font-size: 25px; }
   .page-heading__subtitle { font-size: 17px; }
   .navigation { margin: 0 24px; min-height: 112px; }

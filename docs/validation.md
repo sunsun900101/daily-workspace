@@ -160,3 +160,9 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Kept the Special Elite date with 16 px spacing below the greeting. The description uses two lines at every viewport, 48 px below the intro, with 20 px desktop and 18 px mobile text.
 - Renamed the home entry link to `Enter your workspace`. Its fine border gains a translucent olive background on hover. The existing three-stage entrance remains; the flower fades in with the first stage and keeps its slight rotation. Reduced-motion and keyboard-focus behavior are retained.
 - JavaScript syntax and diff whitespace checks passed. Visual responsive and animation checks remain pending: Chrome reported that the app had changed during the attempt to open an independent preview, so no further browser actions were taken.
+
+## Page heading spacing from 961 to 1199 px — 2026-12-13
+
+- Replaced the narrow desktop's fixed 150 px heading column with a content-aware minimum, so the unwrapped Calendar title retains the shared 20 px right padding before the separator.
+- Removed the narrow desktop overrides for page padding and column gap; both now inherit the larger desktop's 32 px spacing. The compact breakpoint ends below 1200 px, so 1200 px itself uses the larger desktop rules.
+- Reviewed the breakpoint cascade and passed the diff whitespace check. This CSS-only adjustment has not been visually rechecked in a browser.

@@ -2,11 +2,13 @@ import { dateKey, parseDay, shiftDay, shiftMonth, monthDays, formatDay, formatTi
 import { loadWorkspace, saveWorkspace, emptyDay, ensureDay, updateTask, addBonus, removeEmptyBonus, saveEvent, removeEvent, hasRecord } from './store.js';
 import { fitBrandRail } from './brand-rail.js';
 import { animateElement } from './motion.js';
+import { initializeSignIn } from './sign-in.js';
 
 const main = document.querySelector('.workspace__main');
 const shell = document.querySelector('.workspace');
 const navigation = document.querySelector('.navigation');
 const announcement = document.querySelector('.announcement');
+const signIn = initializeSignIn(document.querySelector('.sign-in'));
 let storage;
 try { storage = window.localStorage; } catch { storage = null; }
 const workspace = loadWorkspace(storage);
@@ -84,7 +86,7 @@ function welcomeView() {
         <p class="welcome__date"><time datetime="${state.today}">${formatDay(state.today, { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' })}</time></p>
       </header>
       <p class="welcome__description">A quiet space to plan,<br />focus, and reflect.</p>
-      <a class="button welcome__button" href="#home">set up today</a>
+      <button class="button welcome__button" type="button" data-action="open-sign-in" aria-haspopup="dialog" aria-controls="sign-in-dialog">set up today</button>
     </div>
     <p class="welcome__footnote">Less to do. More room to be.</p>
   </section>`;
@@ -344,6 +346,9 @@ main.addEventListener('click', async (event) => {
   }
   const action = event.target.closest('[data-action]')?.dataset.action;
   switch (action) {
+    case 'open-sign-in':
+      signIn.open();
+      break;
     case 'add-bonus': {
       if (!addBonus(workspace, state.today)) return;
       persist();

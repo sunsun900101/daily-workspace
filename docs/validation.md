@@ -173,3 +173,12 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Removed the name form, its submit branch and unused form styles. Existing profile names remain in stored data for compatibility; the storage key, schema and daily records are unchanged.
 - Added browser-only/no-device-sync copy. The disabled `Sign in with Google` control describes its unavailable state through an associated note. The Home return link remains available; no authentication or simulated signed-in state was added.
 - Application syntax, all eight existing data/date tests and diff whitespace checks passed. Checked that no profile form hooks remain. This change has not been visually rechecked in a browser.
+
+## Welcome sign-in dialog — 2026-12-13
+
+- Changed `set up today` to a button that opens a native modal dialog. Its 600 ms entrance moves from below the viewport to the center of the workspace, above a blurred backdrop; dismissal slides down over 260 ms. Reduced-motion preferences skip both animations.
+- Used the supplied grayscale meadow photograph, a white card, fine border, rounded corners and shadow from the reference. Mobile spacing is compact, and the dialog has a viewport-based maximum height with internal scrolling for short screens and expanded privacy content.
+- Added a working `Continue as a guest` link to Home. Google remains disabled with a clear availability note; the Privacy Policy disclosure explains the current browser-only storage behavior without claiming registration exists.
+- Added a close button, Escape and backdrop dismissal. Native modal behavior makes the background inert and restores focus; page scrolling is locked only while the dialog is open. Route changes cancel pending exit animations and stale guest navigation.
+- Application/module syntax, all eight existing data/date tests, HTML ID/reference/local-asset checks and diff whitespace checks passed. An isolated Node smoke check with a stub dialog verified guest continuation, repeated clicks, Escape/backdrop dismissal, route-change cancellation/reopening and reduced motion. These checks do not verify native focus behavior or rendering.
+- Chrome loaded the updated Welcome page on a separate localhost origin at a 402 px emulated viewport. Attempting to open the modal through the computer tool timed out and reset its runtime; visual animation, focus containment and responsive dialog checks remain pending. No existing user records were edited.

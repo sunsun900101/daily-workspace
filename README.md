@@ -17,6 +17,7 @@ The project uses HTML, CSS and native JavaScript modules. There are no npm depen
 ## Included
 
 - Welcome with a time-aware greeting and a reduced-motion alternative.
+- `set up today` opens a sign-in dialog that slides up over a blurred background. Continue as a guest enters Home; Google sign-in remains disabled. Escape, the close button and a backdrop click dismiss the dialog.
 - Home menu with a short selection transition.
 - Today: three fixed priorities, bonus inputs revealed one at a time with Add, editable text, completion without strikethrough or reordering.
 - Calendar: month navigation, date selection, today/selected/planned states, chronological events, a simple time-and-text entry row, editing, removal and undo. Time uses separate 00–23 hour and 00–59 minute selectors; the timeline also uses 24-hour notation.
@@ -32,11 +33,12 @@ index.html               Semantic document shell
 styles/main.css          Design tokens, BEM components, responsive layouts
 styles/fonts.css         Self-hosted Noto Serif TC and Special Elite
 scripts/app.js           Views, navigation and interaction
+scripts/sign-in.js       Modal entrance, dismissal and guest continuation
 scripts/dates.js         Local calendar date utilities
 scripts/brand-rail.js    Font-aware fitting of the vertical brand label
 scripts/store.js         State validation and local browser persistence
 scripts/serve.py         Local development server
-images/                  Paper textures and marks exported from Figma
+images/                  Figma textures/marks and the supplied sign-in photograph
 fonts/                   Bundled font files and licenses
 docs/figma/              Figma reference screenshots
 tests/workspace.test.js  Date, state and persistence regression checks
@@ -51,6 +53,8 @@ CSS uses `block__element--modifier`, for example `task-row__input`, `task-row--d
 The user's request takes precedence over the attached design document: the UI is English throughout, and Google authentication is deferred. Review follows the updated reference: today's journal appears first, then a divider, a compact date selector, and the selected day's tasks and reflections. The lower section defaults to yesterday whenever Review is opened and accepts today or any earlier date; changing the selected date leaves the top editor on today. When today is selected below, both sets of reflection fields update together. In Calendar, Add something else toggles a single row containing time, text and Add, with no category selection. The form clears after saving. Editing an existing event keeps Save, Remove and Cancel controls.
 
 The paper textures, flower and sun are exported from the supplied Figma file. Noto Serif TC is bundled for primary text, and Special Elite for dates and times. Both load from `fonts/` through `styles/fonts.css`, with no external font or CDN requests. Text entered by the user can be in any language. Font sources and licenses are listed in `fonts/README.md`.
+
+The sign-in photograph is the user-supplied `george-hoza-gX-3XXBSIvo-unsplash.jpg`, copied unchanged to `images/sign-in-meadow.jpg` and cropped for display with CSS. The dialog uses native modal semantics, keeps the background inert, and respects reduced motion. Its Privacy Policy disclosure describes the current local guest mode; automatic registration copy is deferred until authentication exists.
 
 Data is stored in `localStorage` under `daily-workspace.v1`, scoped to this browser and origin. It is not synced, encrypted, or sent to a server. Clearing site data removes it; switching the local hostname or port creates a separate workspace. No Google login, Google Calendar sync, backend, analytics or sample user records are included.
 
@@ -72,6 +76,6 @@ On this machine, Node.js is also available at:
 /Applications/ChatGPT.app/Contents/Resources/node --test tests/workspace.test.js
 ```
 
-Manually check welcome → home → each page, adding/completing priorities, adding/editing/removing/restoring an event, future calendar dates, past reflections, reload persistence, keyboard navigation, and widths of 320, 402, 768, 1024 and 1440 px. Google sign-in is intentionally disabled until authentication is implemented.
+Manually check welcome → sign-in dialog → guest → home → each page, dialog dismissal and focus return, keyboard containment, privacy expansion, adding/completing priorities, adding/editing/removing/restoring an event, future calendar dates, past reflections, reload persistence, keyboard navigation, and widths of 320, 402, 768, 1024 and 1440 px. Google sign-in is intentionally disabled until authentication is implemented.
 
 Open `http://127.0.0.1:5173/tests/responsive.html` for the 1440, 402 and 320 px comparison frames. See `docs/validation.md` for the checks completed during implementation.

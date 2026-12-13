@@ -32,6 +32,27 @@
         </a>
       </aside>
     </div>
+    <dialog class="sign-in" id="sign-in-dialog" aria-labelledby="sign-in-title">
+      <img class="sign-in__photo" src="./images/sign-in-meadow.jpg" alt="" width="640" height="424" />
+      <button class="icon-button sign-in__close" type="button" aria-label="Close sign-in window" data-close-sign-in>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+      </button>
+      <div class="sign-in__content">
+        <h2 class="sign-in__title" id="sign-in-title" tabindex="-1" autofocus>Welcome to Daily Workspace</h2>
+        <button class="button button--pill sign-in__google" type="button" aria-label="Continue with Google" aria-describedby="sign-in-note" disabled>
+          Continue with <span class="sign-in__google-word" aria-hidden="true"><span class="sign-in__google-letter sign-in__google-letter--blue">G</span><span class="sign-in__google-letter sign-in__google-letter--red">o</span><span class="sign-in__google-letter sign-in__google-letter--yellow">o</span><span class="sign-in__google-letter sign-in__google-letter--blue">g</span><span class="sign-in__google-letter sign-in__google-letter--green">l</span><span class="sign-in__google-letter sign-in__google-letter--red">e</span></span>
+        </button>
+        <p class="sign-in__note" id="sign-in-note">Google sign-in is not available yet.</p>
+        <a class="text-button sign-in__guest" href="#home" data-continue-guest>Continue as a guest</a>
+        <footer class="sign-in__footer">
+          <p>No account needed to get started.</p>
+          <details class="sign-in__privacy">
+            <summary class="sign-in__privacy-toggle">Privacy Policy</summary>
+            <p class="sign-in__privacy-copy">Your entries stay in this browser and aren't synced across devices. Clearing this site's data removes them. Google sign-in is not available yet, and no Google account information is collected.</p>
+          </details>
+        </footer>
+      </div>
+    </dialog>
     <p class="save-notice" role="status" hidden>Your changes are here for now, but this browser cannot save them. Keep this tab open.</p>
     <p class="announcement visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
     <noscript><p class="noscript">Please enable JavaScript to use your daily workspace.</p></noscript>

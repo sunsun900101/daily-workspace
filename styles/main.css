@@ -129,6 +129,30 @@ h1:focus, main:focus { outline: none; }
 .welcome__flower { position: absolute; top: -48px; right: 8px; width: 108px; height: auto; transform: rotate(-9deg); animation: flower-arrive 800ms ease both; }
 .welcome__footnote { position: absolute; bottom: 35px; right: 40px; color: var(--color-muted); font-size: 10px; }
 
+/* Sign-in: a photo-topped modal above the softly blurred workspace. */
+html:has(.sign-in[open]) { overflow: hidden; }
+.sign-in { position: fixed; inset: 0 var(--rail-width) 0 0; width: min(600px, calc(100% - var(--rail-width) - 48px)); height: fit-content; max-width: none; max-height: calc(100svh - 48px); margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain; background: #fff; color: var(--color-ink); border: 1px solid var(--color-secondary); border-radius: 8px; box-shadow: 0 16px 40px rgb(0 0 0 / 24%); }
+.sign-in::backdrop { background: rgb(247 246 242 / 38%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sign-in__photo { width: 100%; height: 200px; object-fit: cover; object-position: center 75%; }
+.sign-in__close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgb(255 255 255 / 80%); }
+.sign-in__close:hover:not(:disabled) { background: #fff; }
+.sign-in__content { padding: 64px 48px 48px; text-align: center; }
+.sign-in__title { font-size: 18px; font-weight: 600; line-height: 1.6; }
+.sign-in__title:focus { outline: none; }
+.sign-in__google { max-width: 100%; min-height: 60px; margin-top: 40px; padding: 12px 32px; gap: 4px; font-size: 21px; font-weight: 600; }
+.sign-in__google-word { white-space: nowrap; }
+.sign-in__google-letter--blue { color: #4285f4; }
+.sign-in__google-letter--red { color: #ea4335; }
+.sign-in__google-letter--yellow { color: #fbbc05; }
+.sign-in__google-letter--green { color: #34a853; }
+.sign-in__note { margin-top: 12px; color: var(--color-muted); font-size: 11px; line-height: 1.6; }
+.sign-in__guest { margin-top: 24px; padding: 8px 12px; font-size: 16px; }
+.sign-in__footer { margin-top: 32px; color: var(--color-muted); font-size: 12px; line-height: 1.6; }
+.sign-in__privacy-toggle { display: inline-block; min-height: 44px; padding: 10px 8px; list-style: none; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sign-in__privacy-toggle::-webkit-details-marker { display: none; }
+.sign-in__privacy-toggle:focus-visible { outline: 2px solid var(--color-selected); outline-offset: 2px; }
+.sign-in__privacy-copy { margin-top: 8px; text-align: left; }
+
 /* Home: four editorial index entries, with no icon-only navigation. */
 .home { max-width: 1200px; margin: auto; padding: 64px 64px 32px; animation: page-arrive 350ms ease both; }
 .home__header { position: relative; display: flex; justify-content: space-between; min-height: 230px; gap: 32px; }
@@ -393,6 +417,12 @@ h1:focus, main:focus { outline: none; }
   .welcome__description { font-size: 18px; }
   .welcome__button { margin-top: 40px; font-size: 16px; }
   .welcome__footnote { right: 24px; bottom: 32px; font-size: 9px; }
+  .sign-in { width: calc(100% - 32px); max-width: 520px; max-height: calc(100svh - 32px); }
+  .sign-in__photo { height: 160px; }
+  .sign-in__content { padding: 36px 24px 28px; }
+  .sign-in__google { min-height: 52px; margin-top: 28px; padding: 12px 24px; font-size: 18px; }
+  .sign-in__guest { margin-top: 20px; }
+  .sign-in__footer { margin-top: 24px; font-size: 11px; }
   .home { max-width: 700px; padding: 40px 32px 24px; }
   .home__header { min-height: 200px; }
   .home__heading { position: absolute; top: 150px; font-size: 12px; font-style: italic; }
@@ -436,6 +466,7 @@ h1:focus, main:focus { outline: none; }
 
 @media (max-width: 370px) {
   .welcome__title { font-size: 44px; }
+  .sign-in__google { padding-right: 16px; padding-left: 16px; font-size: 17px; }
   .page { padding-right: 16px; padding-left: 16px; }
   .date-stamp { right: 16px; left: 16px; font-size: 10px; }
   .home { padding-right: 24px; padding-left: 24px; }

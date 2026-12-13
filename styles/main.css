@@ -81,7 +81,7 @@ h1:focus, main:focus { outline: none; }
 }
 .brand-rail__link:hover { color: var(--color-secondary); }
 .navigation { display: flex; align-items: center; justify-content: space-around; min-height: 128px; margin: 0 32px; border-bottom: 1px solid var(--color-ink); }
-.navigation__link { position: relative; padding: 20px 16px; font-weight: 500; font-size: 23px; }
+.navigation__link { position: relative; padding: 20px 16px; font-weight: 500; font-size: 20px; }
 .navigation__link::after {
   content: "";
   position: absolute;
@@ -180,6 +180,7 @@ h1:focus, main:focus { outline: none; }
 .bonus__add { display: flex; max-width: 410px; margin-top: 16px; margin-left: auto; width: max-content; color: var(--color-secondary); }
 
 /* Calendar: an open paper layout with ruled weeks and quiet date markers. */
+.page--calendar .page-heading__title { font-weight: 700; }
 .page--calendar .page__content { background: transparent; }
 .planner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(310px, 1fr); padding: 48px 32px; min-height: 100%; }
 .daylog { min-width: 0; border-right: 1px solid var(--color-fine-line); padding: 0 32px 32px 0; }
@@ -309,7 +310,6 @@ h1:focus, main:focus { outline: none; }
   .page-heading__title { font-size: 25px; }
   .page-heading__subtitle { font-size: 17px; }
   .navigation { margin: 0 24px; min-height: 112px; }
-  .navigation__link { font-size: 21px; }
   .focus { padding: 48px 32px; }
   .bonus { padding: 32px 16px 48px; margin: 0 16px; }
   .planner { grid-template-columns: minmax(0, 1fr) minmax(280px, 1.2fr); padding: 32px 20px; }

@@ -132,3 +132,9 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - The date label and controls form a compact header above the summary, with an understated bottom rule. A fine horizontal divider separates today's writing from the archive; desktop summary columns use whitespace between them, and mobile stacks them with a fine separator.
 - Yesterday remains the initial selection; today is still selectable. Editing, date-specific storage, synchronization between both copies of today's reflections and the summary transition were not changed. Textareas remain vertically resizable and retain their full stored content.
 - Application syntax, all eight existing data/date tests and diff whitespace checks passed. Visual verification remains pending because the computer tool could not keep the independent Review preview active; no user entries were edited during this attempt.
+
+## Review writing guides — 2026-12-13
+
+- Added transparent dashed-line backgrounds to all Review textareas using ink at 15% opacity. The 4 px dashes repeat every 8 px horizontally without covering the paper texture.
+- Line spacing shares a CSS variable with text line-height: 36 px for today's editors and 28 px for selected-date editors. The pattern repeats when resized and uses local background attachment to follow textarea scrolling.
+- The embedded SVG passed XML parsing and the diff whitespace check passed. No standalone bottom border or focus effect was added. Visual scrolling/alignment verification remains pending.

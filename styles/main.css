@@ -276,11 +276,29 @@ h1:focus, main:focus { outline: none; }
 .journal__field + .journal__field { margin-top: 24px; }
 .journal__label { display: block; font-size: 14px; font-weight: 500; }
 .journal__prompt { display: block; color: var(--color-muted); font-size: 12px; font-style: italic; margin: 8px 0 16px; line-height: 1.6; }
-.journal__input { display: block; width: 100%; min-height: 72px; padding: 0 4px; background: transparent; border: 0; border-radius: 0; font-size: 16px; line-height: 1.75; resize: vertical; }
+.journal__input {
+  --journal-line-height: 1.75em;
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: 0 4px;
+  background-color: transparent;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 36' preserveAspectRatio='none'%3E%3Cpath d='M0 35H4' stroke='%231f1f1f' stroke-opacity='.15' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  background-size: 8px var(--journal-line-height);
+  background-repeat: repeat;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-attachment: local;
+  border: 0;
+  border-radius: 0;
+  font-size: 16px;
+  line-height: var(--journal-line-height);
+  resize: vertical;
+}
 .journal__saved { margin-top: 16px; color: var(--color-muted); font-size: 10px; text-align: right; }
 .journal--today .journal__field + .journal__field { margin-top: 44px; }
 .journal--today .journal__label { font-size: 18px; }
-.journal--today .journal__input { min-height: 144px; font-size: 18px; line-height: 2; }
+.journal--today .journal__input { --journal-line-height: 2em; min-height: 144px; font-size: 18px; }
 .journal--today .journal__saved { margin-top: 20px; }
 .journal--selected .journal__input { margin-top: 12px; }
 

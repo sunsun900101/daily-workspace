@@ -257,7 +257,7 @@ h1:focus, main:focus { outline: none; }
 .page--review .page__content { padding: 64px 32px 48px; }
 .review-today { padding: 0 32px 48px; }
 .review-intro { margin-bottom: 36px; }
-.review-history { padding: 28px 32px 0; border-top: 1px solid var(--color-fine-line); }
+.review-history { padding: 2rem 32px; border-top: 1px solid var(--color-fine-line); }
 .review-selector { display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
 .review-selector__label { font-size: 12px; color: var(--color-secondary); }
 .review-selector__controls { display: flex; align-items: center; }
@@ -351,7 +351,7 @@ h1:focus, main:focus { outline: none; }
   .planner__calendar { padding-left: 20px; }
   .page--review .page__content { padding: 32px 24px; }
   .review-today { padding: 0 0 40px; }
-  .review-history { padding: 24px 0 0; }
+  .review-history { padding: 2rem 0; }
   .reflection { gap: 24px; }
 }
 
@@ -429,7 +429,7 @@ h1:focus, main:focus { outline: none; }
   .event-entry { max-width: 420px; margin: auto; padding-top: 16px; }
   .page--review .page__content { padding: 0 8px; }
   .review-today { padding: 0 0 40px; }
-  .review-history { padding: 24px 0 0; }
+  .review-history { padding: 2rem 0; }
   .review-selector { margin-bottom: 24px; }
   .reflection { display: flex; flex-direction: column; gap: 24px; }
   .journal--selected { padding: 24px 0 0; border-top: 1px solid var(--color-fine-line); }

@@ -1,0 +1,16 @@
+/* Bundled fonts; attribution and licenses are included in ../fonts/. */
+@font-face {
+  font-family: "Noto Serif TC";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("../fonts/noto-serif-tc-variable.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Special Elite";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/special-elite.ttf") format("truetype");
+}

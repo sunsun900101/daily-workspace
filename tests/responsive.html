@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daily Workspace — responsive checks</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 24px; background: #e5e3df; color: #242424; font: 14px system-ui, sans-serif; }
+      .preview__header { display: flex; align-items: center; gap: 24px; margin-bottom: 24px; }
+      .preview__title { font-size: 18px; margin: 0; }
+      .preview__label { display: flex; align-items: center; gap: 8px; }
+      .preview__select { padding: 8px; font: inherit; }
+      .preview__grid { display: flex; gap: 24px; align-items: flex-start; }
+      .preview__item { flex-shrink: 0; }
+      .preview__caption { font-size: 12px; font-weight: 500; margin: 0 0 12px; }
+      .preview__viewport { overflow: hidden; border: 1px solid #b8b4ad; }
+      .preview__viewport--desktop { width: 720px; height: 512px; }
+      .preview__viewport--mobile { width: 261.3px; height: 568.1px; }
+      .preview__viewport--small { width: 208px; height: 568.1px; }
+      .preview__frame { display: block; border: 0; transform-origin: top left; }
+      .preview__frame--desktop { width: 1440px; height: 1024px; transform: scale(.5); }
+      .preview__frame--mobile { width: 402px; height: 874px; transform: scale(.65); }
+      .preview__frame--small { width: 320px; height: 874px; transform: scale(.65); }
+      .preview__note { max-width: 900px; line-height: 1.6; color: #555; }
+    </style>
+  </head>
+  <body class="preview">
+    <header class="preview__header">
+      <h1 class="preview__title">Responsive layout checks</h1>
+      <label class="preview__label">Page <select class="preview__select"><option value="today">Today</option><option value="calendar">Calendar</option><option value="review">Review</option><option value="account">Account</option><option value="home">Home</option><option value="welcome">Welcome</option></select></label>
+    </header>
+    <main class="preview__grid">
+      <section class="preview__item"><h2 class="preview__caption">Desktop · 1440 × 1024</h2><div class="preview__viewport preview__viewport--desktop"><iframe class="preview__frame preview__frame--desktop" title="Desktop preview at 1440 pixels" src="../index.html#today"></iframe></div></section>
+      <section class="preview__item"><h2 class="preview__caption">Mobile · 402 × 874</h2><div class="preview__viewport preview__viewport--mobile"><iframe class="preview__frame preview__frame--mobile" title="Mobile preview at 402 pixels" src="../index.html#today"></iframe></div></section>
+      <section class="preview__item"><h2 class="preview__caption">Small mobile · 320 × 874</h2><div class="preview__viewport preview__viewport--small"><iframe class="preview__frame preview__frame--small" title="Small mobile preview at 320 pixels" src="../index.html#today"></iframe></div></section>
+    </main>
+    <p class="preview__note">Each frame has the labelled CSS viewport size. The visual scale only makes the previews fit alongside each other. Scroll inside a frame to check long pages. These frames use this browser's local workspace; use a separate browser or origin for disposable test entries.</p>
+    <script type="module">
+      document.querySelector('.preview__select').addEventListener('change', (event) => {
+        document.querySelectorAll('.preview__frame').forEach((frame) => { frame.src = `../index.html#${event.target.value}`; });
+      });
+    </script>
+  </body>
+</html>

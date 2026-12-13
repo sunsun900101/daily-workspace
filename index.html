@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f3ed" />
+    <meta name="description" content="A quiet space to plan, focus, and reflect. Three things that matter, and room for everything else." />
+    <title>Daily Workspace</title>
+    <link rel="icon" href="./images/flower.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles/fonts.css" />
+    <link rel="stylesheet" href="./styles/main.css" />
+    <script type="module" src="./scripts/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="workspace" data-page="welcome">
+      <header class="mobile-header">
+        <a class="mobile-header__brand" href="#home" aria-label="Daily Workspace home">Daily Workspace</a>
+      </header>
+      <div class="workspace__body">
+        <nav class="navigation" aria-label="Main navigation" hidden>
+          <a class="navigation__link" href="#today">[ Today ]</a>
+          <a class="navigation__link" href="#calendar">[ Calendar ]</a>
+          <a class="navigation__link" href="#review">[ Review ]</a>
+          <a class="navigation__link" href="#account">[ Account ]</a>
+        </nav>
+        <main class="workspace__main" id="main-content" tabindex="-1"></main>
+      </div>
+      <aside class="brand-rail" aria-label="Daily Workspace">
+        <a class="brand-rail__link" href="#home" aria-label="Back to Daily Workspace home">
+          <span class="brand-rail__name" aria-hidden="true">Daily Workspace</span>
+        </a>
+      </aside>
+    </div>
+    <p class="save-notice" role="status" hidden>Your changes are here for now, but this browser cannot save them. Keep this tab open.</p>
+    <p class="announcement visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+    <noscript><p class="noscript">Please enable JavaScript to use your daily workspace.</p></noscript>
+  </body>
+</html>

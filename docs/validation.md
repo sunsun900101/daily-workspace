@@ -1,0 +1,103 @@
+# Implementation validation — 2026-12-13
+
+## Automated checks
+
+All seven Node.js regression tests passed:
+
+- Local date boundaries, year changes and leap days.
+- Correct month-grid coverage and weekday alignment.
+- Time-aware greetings, noon/midnight formatting and past-event detection.
+- Independent priority/bonus positions and clearing completed tasks.
+- Bonus inputs start closed, explicitly added rows survive reloads, and legacy blank rows migrate without losing written tasks.
+- Event ordering, edits, deletion, validation and separation by date.
+- Persistence round-trips, malformed data and unavailable browser storage.
+
+JavaScript syntax checks passed for the application, store and date modules.
+
+## Browser checks performed
+
+Chrome: the local welcome/home preview loaded. Safari was used for isolated checks at `localhost:5173`, separate from the main preview's `127.0.0.1:5173` storage.
+
+- Welcome → Home → Today navigation.
+- Entering priority and bonus text; checking both types; adding a bonus row.
+- Reloading and confirming text, check state and the added row were retained.
+- Adding a 17:00 intentional free-time event; opening its populated edit form.
+- Removing the event and restoring it with Undo.
+- Navigating December 2026 → January 2027 and selecting a future date with an independent empty timeline.
+- In the initial Review layout, writing both reflection fields and switching dates retained the entered content. The revised two-section flow is checked below.
+- Visually comparing Today, Calendar and Review at actual iframe viewport widths of 1440, 402 and 320 px. Narrow layouts retained readable controls and fit horizontally; long content is scrollable.
+- Adjusting paper contrast and aligning the priority/bonus columns.
+- Removing opacity from the shared page-enter animation after Safari's background rendering left the main panel visually blank. Content now remains visible while the small motion runs.
+
+## Scope and remaining verification
+
+Google authentication and synchronization are intentionally deferred. Account currently supports a local display name and an explicitly disabled Google control. Its profile save flow has not been manually exercised in this browser pass.
+
+Visual checks use desktop browser viewports, not physical iOS/Android devices. Native date controls follow the browser's locale; Calendar's hour/minute selectors use fixed 24-hour values. No cloud deployment was performed.
+
+## Requested refinements — 2026-12-13
+
+- Removed every diagonal arrow span from navigation links and event controls, together with the unused styling and reserved grid space.
+- Retained both Figma paper images, increasing fiber opacity from 0.12 to 0.38 and grain opacity from 0.16 to 0.22.
+- Bundled Noto Serif TC (variable weights 200–900) and Special Elite with their licenses. Font files were checked for valid family metadata. Primary copy uses Noto Serif TC; date and time controls use Special Elite.
+- A fresh Safari private window showed three priority inputs and no bonus input. Pressing Add revealed exactly one bonus input and focused it. Entered content remained after reload.
+- Visually checked the updated Today page at 1440, 402 and 320 px with the loaded fonts and stronger paper texture. Content fit horizontally in all three views.
+- Seven regression tests and the application syntax check passed after the changes. Existing stored content is retained through schema migration.
+
+## Review layout update — 2026-12-13
+
+- Today's blank and gratitude fields appear first, above a divider. The lower section has a compact date selector, read-only tasks, and the selected past day's editable reflections.
+- In this initial revision, the lower selector defaulted to yesterday and stopped there. The later update below allows today's summary as well. The page's date stamp continues to show today.
+- Each textarea carries its own record date. Changing the history selection refreshes only the lower section and keeps today's fields in place.
+- In a separate Safari private window, entered different text in all four fields, moved from yesterday to the previous day and back, and reloaded. Today's and yesterday's values remained distinct and persisted correctly.
+- Checked the upper layout at 1440, 402 and 320 px. Operated previous/next controls in both narrow previews and checked the compact selector in the 320 px view. Desktop history uses two columns; mobile history is stacked.
+- The seven existing regression tests and JavaScript syntax check passed. Google integration remains deferred.
+
+## Calendar entry simplification — 2026-12-13
+
+- Removed the plan/free-time radio choices. The new-entry form now contains only a time field, text field and Add button, aligned in one row.
+- Removed the new-entry hint and Close action. Add something else toggles the form; choosing it while editing starts a fresh entry. Existing event editing retains Save, Remove and Cancel.
+- Saving still clears the entry fields. Existing stored event metadata is retained when an older event is edited.
+- The seven regression tests and JavaScript syntax check passed. This change was not manually rechecked in a browser: Safari automation timed out, and Chrome was in active use by the user.
+
+## Review includes today's summary — 2026-12-13
+
+- Kept yesterday as the default when opening Review. The date input and next-day control now allow today, with future dates still blocked.
+- Today's selected summary shows today's priorities, completion styling, bonus tasks and reflections. When both journal sections show today, editing either reflection field updates its matching field in the other section without replacing the active editor.
+- Updated the empty-day message as journal contents change and renamed the lower journal modifier to `journal--selected`.
+- The seven existing regression tests and JavaScript syntax check passed. This follow-up has not been manually rechecked in the browser.
+
+## Calendar 24-hour input — 2026-12-13
+
+- Replaced the locale-dependent time input with labelled hour (00–23) and minute (00–59) select controls, both required. The group keeps the compact `HH : MM` layout and supports keyboard focus.
+- Drafts and saved events continue to use `HH:MM`. Existing exact-minute values populate both selectors when editing. Saving resets both selectors and focuses the hour field for a new entry.
+- Timeline timestamps and event edit labels now also use 24-hour notation. Updated the time-format checks for 00:00, 12:00, 18:45 and 23:59; all seven regression tests and the application syntax check passed.
+- Manual verification was attempted but not completed: Safari automation timed out, and Chrome returned to the user's active window before the independent test page could load. No existing user entries were changed.
+
+## Brand label edge alignment — 2026-12-13
+
+- Removed the rail's vertical padding. `brand-rail.js` measures the current font's first/last glyph bounds, accounts for letter spacing, and fits the label to the rail height with a one-physical-pixel allowance for antialiasing.
+- Recalculates on rail resize and font loading, including when returning from the mobile layout. The existing right-edge crop remains in place.
+- JavaScript syntax checks passed for the new fitting module and application. Browser inspection was attempted but Safari automation timed out; the exact visual alignment still needs browser verification.
+
+## Welcome entrance sequence — 2026-12-13
+
+- Grouped the greeting and date, followed by the introduction and setup link. Each stage fades in with a 12 px upward movement over 800 ms, starting 650 ms apart, at every viewport size.
+- Used a dedicated animation so other page transitions remain unchanged. Reduced-motion preferences reveal all content immediately; keyboard focus reveals the setup link immediately.
+- Application syntax checked. Animation timing has not been visually verified in a browser.
+
+## Interaction feedback — 2026-12-13
+
+- Task completion draws the checkmark over 240 ms and fades the task text; no strikethrough is used. Existing checked tasks retain their completed appearance on reload.
+- Bonus rows expand over 260 ms, then focus the new field. An accessible remove button is available only on empty bonus rows. Removal collapses the row, preserves written tasks and updates remaining labels and input indices without rebuilding Today.
+- Calendar updates its calendar, form and timeline independently. In-month date selections transition their background; the selected day's timeline fades in. Added, edited and restored plans receive a brief background highlight.
+- Review animates only the lower summary, using a 10 px directional movement for earlier/later dates. Today's journal remains in place.
+- Input borders deepen on focus. Successful saves show `Saved`, then fade out; writing feedback is delayed until a 400 ms typing pause. Failed storage writes retain a visible warning instead of showing success. The two copies of today's reflections still synchronize immediately.
+- CSS transitions and JavaScript animations both respect reduced motion, including when that preference changes during an animation. Animation styles are released after completion.
+- All eight data/date tests passed, including a new check that empty-bonus removal preserves written entries, completion, priorities and other dates. Application and animation-module syntax checks passed.
+- Browser validation was attempted in a separate Chrome incognito window, but the computer tool returned to the user's active window before the test page loaded. The new interaction timing and responsive appearance have not been visually verified. No existing user entries were changed during this check.
+
+## Input focus styling removed — 2026-12-13
+
+- Removed focus outlines and shadows from inputs, textareas and selects, including the custom checkbox focus outline. Removed focus-triggered border darkening and its dedicated transitions from all field groups.
+- Keyboard focus, automatic field focus, button/link focus indicators and other interaction animations remain functional. Reviewed the stylesheet's remaining focus selectors; this CSS-only change was not visually rechecked in a browser.

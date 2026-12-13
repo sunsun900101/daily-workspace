@@ -138,12 +138,12 @@ h1:focus, main:focus { outline: none; }
 .home__date time { font-family: var(--font-typewriter); display: flex; flex-direction: column; align-items: flex-end; }
 .home__year { font-size: 80px; line-height: .9; letter-spacing: -.04em; }
 .home__day { margin-top: 16px; font-family: var(--font-typewriter); font-size: 24px; letter-spacing: .06em; }
-.home-menu__item { display: flex; align-items: center; gap: 32px; min-height: 130px; padding: 28px 8px; border-bottom: 1px dashed var(--color-line); transition: opacity 190ms, padding 200ms; }
+.home-menu__item { display: flex; align-items: center; gap: 32px; min-height: 130px; padding: 28px 8px; border-bottom: 1px dashed var(--color-line); font-size: 20px; transition: opacity 190ms, padding 200ms; }
 .home-menu__item:last-child { border-bottom: 0; }
-.home-menu__number { color: var(--color-muted); font-size: 10px; align-self: flex-start; margin-top: 10px; }
+.home-menu__number { color: var(--color-muted); align-self: flex-start; margin-top: 10px; }
 .home-menu__content { display: flex; flex-direction: column; gap: 12px; }
-.home-menu__title { font-size: 30px; font-weight: 500; }
-.home-menu__description { color: var(--color-secondary); font-size: 14px; }
+.home-menu__title { font-weight: 500; }
+.home-menu__description { color: var(--color-secondary); }
 .home-menu__item:hover { padding-left: 16px; }
 .home-menu--leaving .home-menu__item:not(.home-menu__item--chosen) { opacity: 0; }
 
@@ -408,9 +408,7 @@ h1:focus, main:focus { outline: none; }
   .home__day { font-size: 20px; }
   .home__date-label { font-size: 12px; }
   .home-menu__item { min-height: 132px; padding: 28px 0; gap: 16px; }
-  .home-menu__number { font-size: 9px; }
-  .home-menu__title { font-size: 27px; }
-  .home-menu__description { font-size: 12px; line-height: 1.5; }
+  .home-menu__description { line-height: 1.5; }
   .home-menu__item:nth-child(even) { justify-content: flex-end; }
   .home-menu__item:nth-child(even) .home-menu__content { text-align: right; }
   .home-menu__item:hover { padding-left: 0; }

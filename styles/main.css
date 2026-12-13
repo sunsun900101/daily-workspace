@@ -389,8 +389,8 @@ html:has(.sign-in[open]) { overflow: hidden; }
   .page__back .icon { width: 20px; height: 20px; }
   .page__layout { display: flex; flex-direction: column; gap: 0; min-height: calc(100svh - 230px); }
   .page-heading { order: -1; padding: 0 0 0 36px; border: 0; margin-bottom: 100px; min-height: 60px; justify-content: flex-start; }
-  .page-heading__title { font-size: 26px; }
-  .page-heading__subtitle { margin-top: 8px; font-size: 19px; }
+  .page-heading__title { font-size: 20px; }
+  .page-heading__subtitle { margin-top: 8px; font-size: 16px; }
   .page__content { background: transparent; }
   .date-stamp { position: absolute; top: 123px; left: 24px; right: 24px; font-size: 11px; }
   .page__quiet-note { display: none; }

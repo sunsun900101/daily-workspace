@@ -200,7 +200,7 @@ h1:focus, main:focus { outline: none; }
 .daylog__undo { margin-top: 24px; font-size: 13px; color: var(--color-secondary); }
 .daylog__undo .text-button { margin-left: 8px; text-decoration: underline; }
 .planner__calendar { min-width: 0; padding-left: 32px; }
-.calendar { padding: 0; border-top: 1px solid var(--color-ink); background: transparent; }
+.calendar { padding: 0; background: transparent; }
 .calendar__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 0 18px; border-bottom: 1px solid var(--color-line); }
 .calendar__title { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; font-family: var(--font-typewriter); font-size: clamp(26px, 2.4vw, 34px); font-weight: 400; line-height: 1.1; }
 .calendar__year { color: var(--color-muted); font-size: 11px; letter-spacing: .12em; }
@@ -218,7 +218,6 @@ h1:focus, main:focus { outline: none; }
 .calendar__day--today::before { content: ""; position: absolute; top: 50%; left: 50%; width: 28px; height: 28px; border: 1px solid var(--color-line); transform: translate(-50%, -50%); pointer-events: none; }
 .calendar__day--selected { color: var(--color-selected); background: rgb(90 74 9 / 11%); }
 .calendar__day--selected:hover { background: rgb(90 74 9 / 16%); }
-.calendar__day--planned::after { content: ""; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
 .calendar__footer { display: flex; align-items: center; justify-content: space-between; padding-top: 6px; gap: 10px; }
 .calendar__legend { display: flex; align-items: center; gap: 6px; color: var(--color-muted); font-size: 10px; }
 .calendar__legend span { width: 8px; height: 8px; border: 1px solid var(--color-line); }

@@ -137,7 +137,7 @@ function calendarMarkup() {
       const today = entry.key === state.today;
       const selected = entry.key === state.calendarDay;
       const hasEvents = Boolean(workspace.days[entry.key]?.events.length);
-      return `<button class="calendar__day${!entry.inMonth ? ' calendar__day--outside' : ''}${entry.weekend ? ' calendar__day--weekend' : ''}${today ? ' calendar__day--today' : ''}${selected ? ' calendar__day--selected' : ''}${hasEvents ? ' calendar__day--planned' : ''}" type="button" data-date="${entry.key}" aria-pressed="${selected}" ${today ? 'aria-current="date"' : ''} aria-label="${formatDay(entry.key, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${hasEvents ? ', has plans' : ''}">${entry.number}</button>`;
+      return `<button class="calendar__day${!entry.inMonth ? ' calendar__day--outside' : ''}${entry.weekend ? ' calendar__day--weekend' : ''}${today ? ' calendar__day--today' : ''}${selected ? ' calendar__day--selected' : ''}" type="button" data-date="${entry.key}" aria-pressed="${selected}" ${today ? 'aria-current="date"' : ''} aria-label="${formatDay(entry.key, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${hasEvents ? ', has plans' : ''}">${entry.number}</button>`;
     }).join('')}</div>
     <footer class="calendar__footer"><span class="calendar__legend"><span aria-hidden="true"></span> Today</span><button class="text-button" type="button" data-action="calendar-today">Back to today</button></footer>
   </section>`;
@@ -262,7 +262,8 @@ function refreshCalendar(focusSelector, { dayChanged = false, monthChanged = fal
     for (const button of main.querySelectorAll('[data-date]')) {
       const selected = button.dataset.date === state.calendarDay;
       button.classList.toggle('calendar__day--selected', selected);
-      button.classList.toggle('calendar__day--planned', Boolean(workspace.days[button.dataset.date]?.events.length));
+      const hasEvents = Boolean(workspace.days[button.dataset.date]?.events.length);
+      button.setAttribute('aria-label', `${formatDay(button.dataset.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${hasEvents ? ', has plans' : ''}`);
       button.setAttribute('aria-pressed', String(selected));
     }
   }

@@ -110,3 +110,9 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Kept the desktop two-column arrangement and mobile stack. Removed card padding at all breakpoints; date rows are 52 px on desktop, 48 px on mobile and 44 px on the narrowest screens.
 - Application syntax, all eight existing data/date tests and the diff whitespace check passed. Calendar data, event handlers, 24-hour form and local storage behavior were not changed.
 - Visual browser verification remains pending: Safari inspection timed out, then the Chrome inspection also timed out and reset the computer-use runtime. No existing user entries were changed during these attempts.
+
+## Calendar marker simplification — 2026-12-13
+
+- Removed the planned-date dots and the top rule above the month header at all viewport sizes. Retained the translucent olive selection, today's square marker and the calendar's horizontal separators.
+- Removed the unused planned-date modifier. Accessible date labels continue to identify dates with plans and now update when plans are added, removed or restored.
+- Application syntax and diff whitespace checks passed. This small refinement was not visually rechecked in a browser.

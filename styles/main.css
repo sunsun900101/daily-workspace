@@ -276,7 +276,7 @@ h1:focus, main:focus { outline: none; }
 .journal__field + .journal__field { margin-top: 24px; }
 .journal__label { display: block; font-size: 14px; font-weight: 500; }
 .journal__prompt { display: block; color: var(--color-muted); font-size: 12px; font-style: italic; margin: 8px 0 16px; line-height: 1.6; }
-.journal__input { display: block; width: 100%; min-height: 72px; padding: 0 4px; background: transparent; border: 0; border-bottom: 1px dashed var(--color-line); border-radius: 0; font-size: 16px; line-height: 1.75; resize: vertical; }
+.journal__input { display: block; width: 100%; min-height: 72px; padding: 0 4px; background: transparent; border: 0; border-radius: 0; font-size: 16px; line-height: 1.75; resize: vertical; }
 .journal__saved { margin-top: 16px; color: var(--color-muted); font-size: 10px; text-align: right; }
 .journal--today .journal__field + .journal__field { margin-top: 44px; }
 .journal--today .journal__label { font-size: 18px; }

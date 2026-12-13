@@ -178,7 +178,7 @@ h1:focus, main:focus { outline: none; }
 .task-row--bonus .task-row__number { font-size: 10px; color: var(--color-muted); }
 .task-row--bonus .task-row__checkmark { border-color: var(--color-muted); width: 11px; height: 11px; }
 .task-row--bonus .task-row__input { font-size: 17px; color: var(--color-secondary); }
-.bonus__actions { display: flex; justify-content: flex-end; max-width: var(--task-width); padding-right: calc(var(--task-action-width) + var(--task-gap)); }
+.bonus__actions { display: flex; justify-content: flex-end; }
 .bonus__add { display: flex; margin-top: 16px; width: max-content; color: var(--color-secondary); }
 .page--today .task-list { width: 100%; max-width: var(--task-width); }
 .page--today .task-row { display: grid; grid-template-columns: var(--task-check-width) var(--task-number-width) minmax(0, 1fr) var(--task-action-width); column-gap: var(--task-gap); }

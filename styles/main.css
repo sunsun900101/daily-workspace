@@ -264,7 +264,7 @@ h1:focus, main:focus { outline: none; }
 .review-selector__input { width: 138px; min-width: 0; min-height: 44px; padding: 4px; border: 0; background: transparent; font-family: var(--font-typewriter); font-size: 12px; color: var(--color-selected); }
 .review-selector__hint { width: 100%; color: var(--color-muted); font-size: 11px; line-height: 1.6; }
 .reflection { display: flex; flex-direction: column; gap: 24px; }
-.reflection__tasks { min-width: 0; }
+.reflection__tasks { min-width: 0; padding: 3rem 0; }
 .task-list--readonly { margin-top: 12px; }
 .task-list--readonly .task-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; min-height: 44px; gap: 8px; }
 .task-list--readonly .task-row__number { font-size: 11px; font-variant-numeric: tabular-nums; }

@@ -77,14 +77,14 @@ function welcomeView() {
   const mark = hello === 'Morning' ? '<img class="welcome__weather" src="./images/sun.svg" alt="" width="17" height="17" />' : icon(hello === 'Evening' ? 'moon' : 'cloud', 'welcome__weather');
   return `<section class="welcome" aria-labelledby="welcome-title">
     <p class="welcome__edition">ISSUE 02 <span>—</span> A daily practice</p>
-    <img class="welcome__flower" src="./images/flower.svg" alt="" width="126" height="121" />
     <div class="welcome__content">
+      <img class="welcome__flower" src="./images/flower.svg" alt="" width="126" height="121" />
       <header class="welcome__intro">
         <h1 class="welcome__title" id="welcome-title" tabindex="-1">${hello}${mark}</h1>
         <p class="welcome__date"><time datetime="${state.today}">${formatDay(state.today, { weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' })}</time></p>
       </header>
-      <p class="welcome__description">A quiet space to plan,<br class="welcome__line-break" /> focus, and reflect.</p>
-      <a class="button welcome__button" href="#home">set up today</a>
+      <p class="welcome__description">A quiet space to plan,<br />focus, and reflect.</p>
+      <a class="button welcome__button" href="#home">Enter your workspace</a>
     </div>
     <p class="welcome__footnote">Less to do. More room to be.</p>
   </section>`;

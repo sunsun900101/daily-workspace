@@ -152,3 +152,11 @@ Visual checks use desktop browser viewports, not physical iOS/Android devices. N
 - Applied the existing mobile summary layout at every viewport: tasks and bonus first, followed by blank and gratitude. Shared the 24 px section gap and the journal's top separator/spacing across breakpoints.
 - Removed redundant responsive overrides. The history's 40 px vertical padding, date guidance and read-only behavior remain unchanged.
 - Reviewed the responsive CSS cascade and passed the diff whitespace check. This CSS-only adjustment was not visually rechecked in a browser.
+
+## Welcome cover layout — 2026-12-13
+
+- Kept the content container centered and aligned the greeting, date, description and entry link to its left edge. Desktop greeting size is 88–96 px; mobile uses 52–64 px, with 44 px below 371 px to fit narrow screens.
+- Moved the flower inside the positioned content container. It sits slightly above the greeting at the right on desktop and above the text on mobile, with enough section padding for short viewports to scroll naturally.
+- Kept the Special Elite date with 16 px spacing below the greeting. The description uses two lines at every viewport, 48 px below the intro, with 20 px desktop and 18 px mobile text.
+- Renamed the home entry link to `Enter your workspace`. Its fine border gains a translucent olive background on hover. The existing three-stage entrance remains; the flower fades in with the first stage and keeps its slight rotation. Reduced-motion and keyboard-focus behavior are retained.
+- JavaScript syntax and diff whitespace checks passed. Visual responsive and animation checks remain pending: Chrome reported that the app had changed during the attempt to open an independent preview, so no further browser actions were taken.

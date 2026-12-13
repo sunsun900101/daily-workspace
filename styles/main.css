@@ -114,19 +114,19 @@ h1:focus, main:focus { outline: none; }
 .page__footer span:first-child { text-transform: uppercase; }
 
 /* Welcome: greeting/date, description, then the invitation. */
-.welcome { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100svh; overflow: hidden; padding: 100px 48px; }
+.welcome { position: relative; display: flex; align-items: center; justify-content: center; min-height: 100svh; overflow: hidden; padding: 160px 64px 120px; }
 .welcome__edition { position: absolute; top: 40px; left: 40px; color: var(--color-muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
 .welcome__edition span { margin: 0 10px; }
-.welcome__content { position: relative; z-index: 1; width: 100%; max-width: 660px; padding-top: 30px; text-align: center; }
+.welcome__content { position: relative; z-index: 1; width: 100%; max-width: 660px; text-align: left; }
 .welcome__intro, .welcome__description, .welcome__button { animation: welcome-reveal 800ms cubic-bezier(.22, 1, .36, 1) backwards; }
-.welcome__title { position: relative; display: inline-block; font-size: clamp(58px, 6vw, 86px); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
+.welcome__title { position: relative; display: inline-block; font-size: clamp(88px, 6.5vw, 96px); font-weight: 500; line-height: 1.15; letter-spacing: -.04em; }
 .welcome__weather { display: inline-block; width: 17px; height: 17px; margin-left: 12px; vertical-align: baseline; }
-.welcome__date { margin-top: 12px; font-family: var(--font-typewriter); font-size: 13px; letter-spacing: .025em; }
-.welcome__description { margin-top: 64px; font-size: 21px; line-height: 1.6; animation-delay: 650ms; }
-.welcome__line-break { display: none; }
-.welcome__button { margin-top: 48px; padding: 14px 20px; min-width: 160px; animation-delay: 1300ms; }
+.welcome__date { margin-top: 16px; font-family: var(--font-typewriter); font-size: 13px; letter-spacing: .025em; }
+.welcome__description { margin-top: 48px; font-size: 20px; line-height: 1.6; animation-delay: 650ms; }
+.welcome__button { margin-top: 48px; padding: 14px 20px; border-color: var(--color-line); animation-delay: 1300ms; transition: background-color 220ms ease, border-color 220ms ease; }
+.welcome__button:hover:not(:disabled) { background: rgb(90 74 9 / 11%); border-color: var(--color-selected); color: var(--color-ink); }
 .welcome__button:focus-visible { animation: none; }
-.welcome__flower { position: absolute; top: calc(50% - 238px); left: calc(50% + 185px); width: 108px; height: auto; transform: rotate(-9deg); animation: flower-arrive 1s ease both; }
+.welcome__flower { position: absolute; top: -48px; right: 8px; width: 108px; height: auto; transform: rotate(-9deg); animation: flower-arrive 800ms ease both; }
 .welcome__footnote { position: absolute; bottom: 35px; right: 40px; color: var(--color-muted); font-size: 10px; }
 
 /* Home: four editorial index entries, with no icon-only navigation. */
@@ -328,7 +328,7 @@ h1:focus, main:focus { outline: none; }
 
 @keyframes page-arrive { from { transform: translateY(8px); } to { transform: translateY(0); } }
 @keyframes welcome-reveal { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes flower-arrive { from { opacity: 0; transform: rotate(-18deg) scale(.94); } to { opacity: 1; transform: rotate(-9deg) scale(1); } }
+@keyframes flower-arrive { from { opacity: 0; } to { opacity: 1; } }
 
 @media (min-width: 1600px) {
   .page { max-width: 1600px; margin: 0 auto; }
@@ -391,15 +391,14 @@ h1:focus, main:focus { outline: none; }
   .bonus { margin: 32px 0 0; padding: 0 8px 32px; }
   .task-list--bonus { margin-top: 20px; }
   .bonus__add { margin-top: 16px; }
-  .welcome { min-height: calc(100svh - 100px); padding: 100px 24px 150px; }
+  .welcome { min-height: calc(100svh - 100px); padding: 144px 24px 112px; }
   .welcome__edition { top: 28px; left: 24px; font-size: 8px; }
-  .welcome__content { padding: 0; }
-  .welcome__title { font-size: clamp(52px, 11vw, 72px); }
-  .welcome__date { font-size: 11px; margin-top: 16px; }
-  .welcome__flower { width: 58px; top: 70px; left: auto; right: 44px; }
-  .welcome__description { margin-top: 48px; font-size: 18px; }
-  .welcome__line-break { display: initial; }
-  .welcome__button { margin-top: 40px; min-width: 152px; font-size: 16px; }
+  .welcome__content { max-width: 520px; }
+  .welcome__title { font-size: clamp(52px, 13vw, 64px); }
+  .welcome__date { font-size: 12px; }
+  .welcome__flower { width: 64px; top: -88px; }
+  .welcome__description { font-size: 18px; }
+  .welcome__button { margin-top: 40px; font-size: 16px; }
   .welcome__footnote { right: 24px; bottom: 32px; font-size: 9px; }
   .home { max-width: 700px; padding: 40px 32px 24px; }
   .home__header { min-height: 200px; }
@@ -445,6 +444,7 @@ h1:focus, main:focus { outline: none; }
 }
 
 @media (max-width: 370px) {
+  .welcome__title { font-size: 44px; }
   .page { padding-right: 16px; padding-left: 16px; }
   .date-stamp { right: 16px; left: 16px; font-size: 10px; }
   .home { padding-right: 24px; padding-left: 24px; }
